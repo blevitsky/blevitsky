@@ -448,7 +448,9 @@ body.ui-mode .h-badge{background:var(--mint)}
 }
 .pc:active{opacity:.96}
 
-/* Media frame — same 16:10 tile for every project */
+/* Media frame — a tile per project, but not a perfectly uniform one:
+   a hair of rotation alternating card to card so the grid reads like
+   photos set down on a desk, not tiles stamped from one component. */
 .pc-frame{
   position:relative;
   aspect-ratio:4/3;
@@ -456,9 +458,17 @@ body.ui-mode .h-badge{background:var(--mint)}
   overflow:hidden;
   background:var(--frame-bg, #F7F7F5);
   box-shadow:0 1px 2px rgba(12,12,12,.06),0 14px 34px -12px rgba(12,12,12,.18);
-  transition:transform .45s var(--ease), box-shadow .45s var(--ease);
+  transform:rotate(0deg);
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-radius .45s var(--ease);
 }
-.pc:hover .pc-frame{transform:translateY(-6px);box-shadow:0 2px 4px rgba(12,12,12,.06),0 26px 50px -16px rgba(12,12,12,.26)}
+.pc:nth-child(4n+1) .pc-frame{transform:rotate(-.6deg)}
+.pc:nth-child(4n+2) .pc-frame{transform:rotate(.5deg);border-radius:18px}
+.pc:nth-child(4n+3) .pc-frame{transform:rotate(.35deg)}
+.pc:nth-child(4n+4) .pc-frame{transform:rotate(-.45deg);border-radius:10px}
+.pc:hover .pc-frame{transform:translateY(-6px) rotate(0deg);box-shadow:0 2px 4px rgba(12,12,12,.06),0 26px 50px -16px rgba(12,12,12,.26)}
+@media(prefers-reduced-motion: reduce){
+  .pc-frame,.pc:nth-child(4n+1) .pc-frame,.pc:nth-child(4n+2) .pc-frame,.pc:nth-child(4n+3) .pc-frame,.pc:nth-child(4n+4) .pc-frame{transform:none}
+}
 
 .pc-img,.pc-video{
   position:absolute;inset:0;

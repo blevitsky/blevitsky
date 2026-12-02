@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#F3F3F1">
+<title>404 — Ben Levitsky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=20261202a">
+<style>
+  .nf-wrap{min-height:72vh;display:flex;align-items:center;justify-content:center;padding:160px 24px 80px}
+  .nf-inner{max-width:520px;text-align:center}
+  .nf-code{
+    font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
+    font-size:13px;letter-spacing:.04em;color:var(--ink60);
+    display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;
+  }
+  .nf-code::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--coral)}
+  .nf-h1{font-family:var(--f-head);font-size:clamp(34px,6vw,52px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 14px}
+  .nf-body{font-size:16px;line-height:1.6;color:var(--ink60);margin:0 0 30px}
+  .nf-home{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:15px;font-weight:600;color:var(--ink);
+    padding:12px 22px;border-radius:999px;background:var(--white);
+    box-shadow:0 1px 2px rgba(12,12,12,.06),0 10px 24px -10px rgba(12,12,12,.18);
+    transition:transform .3s var(--ease);
+  }
+  .nf-home:hover{transform:translateY(-2px)}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="nav-logo" href="index.html" aria-label="Ben Levitsky — home">
+    <svg class="nav-logo-mark" width="38" height="38" viewBox="0 0 32 32" aria-hidden="true">
+      <text x="2" y="21">bl</text>
+      <rect class="nav-logo-cursor" x="18" y="9" width="5" height="14"/>
+    </svg>
+  </a>
+  <ul class="nav-mid">
+    <li><a href="index.html">Work</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="world/index.html" class="nav-game">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="10.5" r="1"/><circle cx="18.5" cy="13" r="1"/></svg>
+      Game Mode
+    </a>
+  </div>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mob" id="mob">
+  <a href="index.html">Work</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="world/index.html" class="mob-game">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="10.5" r="1"/><circle cx="18.5" cy="13" r="1"/></svg>
+    Game Mode
+  </a>
+  <div class="mob-foot">
+    <a href="https://www.linkedin.com/in/benjamin-levitsky-3704362a4/" target="_blank" style="color:var(--coral)">LinkedIn</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.instagram.com/ben.levitsky/" target="_blank" style="color:var(--coral)">Instagram</a>
+    &nbsp;·&nbsp;
+    <a href="images/Ben-Levitsky-Resume.pdf" target="_blank" style="color:var(--coral)">Resume</a>
+  </div>
+</div>
+
+<div class="nf-wrap">
+  <div class="nf-inner">
+    <div class="nf-code">404 / page not found</div>
+    <h1 class="nf-h1">Well, this wasn't supposed to happen.</h1>
+    <p class="nf-body">Whatever you clicked doesn't exist, which is more of a me problem than a you problem. Let's get you back somewhere real.</p>
+    <a class="nf-home" href="index.html">← Back to the work</a>
+  </div>
+</div>
+
+<footer class="footer footer-contact">
+  <div class="f-row">
+    <span class="f-logo">Ben Levitsky</span>
+    <div class="f-links">
+      <a href="index.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <span class="f-copy">© 2026 Ben Levitsky</span>
+  </div>
+  <div class="f-term">ben@portfolio<span class="f-term-dim">:~$</span> 404_not_found<span class="f-cursor"></span></div>
+</footer>
+
+<script src="js/site-common.js?v=20261202a"></script>
+</body>
+</html>
