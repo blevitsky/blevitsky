@@ -923,24 +923,47 @@ body.ui-mode .h-badge{background:var(--mint)}
 .cs-layer.open .cs-hero-img{transform:scale(1)}
 /* ── Multi-screen hero — three real screens standing in for a
    single wide screenshot, for a project whose UI is phone-shaped
-   and would otherwise have to pick just one screen. ── */
+   and would otherwise have to pick just one screen.
+   The backdrop is lifted straight from the product's own palette
+   (soft overlapping blobs, same hues as Soothe's own splash screen)
+   instead of the generic dark-gradient phone-mockup box — this is
+   one app's actual colors, not a stock frame. Phones are staggered
+   and tilted like they were set down by hand, not snapped to a grid. ── */
+.cs-hero.cs-hero-row{
+  background:
+    radial-gradient(circle at 18% 22%, rgba(139,127,209,.38), transparent 46%),
+    radial-gradient(circle at 82% 18%, rgba(240,185,154,.42), transparent 48%),
+    radial-gradient(circle at 50% 88%, rgba(168,201,160,.36), transparent 50%),
+    #F4EDE4;
+}
 .cs-hero-row{
   display:flex;align-items:flex-end;justify-content:center;gap:20px;
-  padding:40px 32px;
+  padding:56px 32px 36px;
 }
 .cs-hero-row-item{
   flex:1 1 0;min-width:0;max-width:240px;
   border-radius:20px;overflow:hidden;
-  box-shadow:0 20px 48px rgba(0,0,0,.35);
+  box-shadow:0 20px 48px rgba(43,33,64,.22);
+  transition:transform .4s var(--ease);
 }
+.cs-hero-row-item:nth-child(1){transform:rotate(-3deg) translateY(10px)}
+.cs-hero-row-item:nth-child(2){transform:rotate(1.5deg) translateY(-8px);z-index:1}
+.cs-hero-row-item:nth-child(3){transform:rotate(-1.5deg) translateY(14px)}
+.cs-hero-row-item:hover{transform:rotate(0deg) translateY(-6px) scale(1.02)}
 .cs-hero-row-item img{width:100%;display:block}
 @media(max-width:700px){
   .cs-hero-row{
     overflow-x:auto;-webkit-overflow-scrolling:touch;
-    justify-content:flex-start;padding:28px 20px;
+    justify-content:flex-start;padding:40px 20px 28px;
   }
   .cs-hero-row-item{flex:0 0 150px}
+  .cs-hero-row-item:nth-child(1){transform:rotate(-2.5deg)}
+  .cs-hero-row-item:nth-child(2){transform:rotate(1.5deg)}
+  .cs-hero-row-item:nth-child(3){transform:rotate(-1.5deg)}
   .cs-hero-row::-webkit-scrollbar{display:none}
+}
+@media(prefers-reduced-motion: reduce){
+  .cs-hero-row-item{transform:none !important}
 }
 .cs-hero-text{
   max-width:1040px;margin:0 auto;
