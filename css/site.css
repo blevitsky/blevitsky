@@ -168,8 +168,8 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
    corner of the hero. */
 .dog-bubble{
   position:absolute;z-index:3;
-  top:calc(var(--nav-h) + 136px);
-  right:calc(.83 * clamp(190px,21vw,320px) + 60px);
+  top:calc(var(--nav-h) + 132px);
+  right:calc(.83 * clamp(190px,21vw,320px) + 78px);
   max-width:164px;
   background:#fff;
   border:2.5px solid var(--ink);
@@ -201,7 +201,7 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 }
 @media(max-width:860px){
   .dog-bubble{
-    right:92px;top:calc(var(--nav-h) + 4px);
+    right:104px;top:calc(var(--nav-h) + 4px);
     font-size:13.5px;max-width:96px;padding:6px 10px 7px;
     border-radius:14px 14px 3px 14px;
   }
