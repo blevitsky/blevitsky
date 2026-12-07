@@ -148,6 +148,67 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
   .hero-doodle-dog{width:140px;top:calc(var(--nav-h) + 2px);right:0}
 }
 
+/* Second dog — smaller, tucked in front of and below the first,
+   gazing up at him (the drawing's own upward tilt does the work). */
+.hero-doodle-dog2{
+  top:calc(var(--nav-h) + 168px);right:17%;
+  width:clamp(90px,9.5vw,148px);
+  transform-origin:50% 90%;
+  transform:rotate(-4deg);
+  filter:drop-shadow(0 10px 18px rgba(12,12,12,.18));
+  transition:transform .4s var(--ease);
+}
+.hero:hover .hero-doodle-dog2{transform:rotate(-1deg)}
+@media(max-width:860px){
+  .hero-doodle-dog2{width:76px;top:calc(var(--nav-h) + 90px);right:4%}
+}
+
+/* Speech bubble — hand-lettered, tail pointing right at the big
+   dog's open mouth. Sits to his upper-left in the otherwise-empty
+   corner of the hero. */
+.dog-bubble{
+  position:absolute;z-index:3;
+  top:calc(var(--nav-h) + 108px);
+  right:calc(.83 * clamp(190px,21vw,320px) + 60px);
+  max-width:164px;
+  background:#fff;
+  border:2.5px solid var(--ink);
+  border-radius:20px 20px 4px 20px;
+  padding:10px 16px 12px;
+  font-family:'Caveat',cursive;
+  font-weight:700;
+  font-size:22px;
+  line-height:1.1;
+  color:var(--ink);
+  text-align:center;
+  box-shadow:0 10px 20px rgba(12,12,12,.14);
+  transform:rotate(-3deg);
+  transition:transform .4s var(--ease);
+}
+.hero:hover .dog-bubble{transform:rotate(-1deg)}
+.dog-bubble::before,.dog-bubble::after{
+  content:'';position:absolute;width:0;height:0;border-style:solid;
+}
+.dog-bubble::before{
+  right:-15px;bottom:10px;
+  border-width:9px 0 9px 15px;
+  border-color:transparent transparent transparent var(--ink);
+}
+.dog-bubble::after{
+  right:-11px;bottom:12px;
+  border-width:7px 0 7px 11px;
+  border-color:transparent transparent transparent #fff;
+}
+@media(max-width:860px){
+  .dog-bubble{
+    right:92px;top:calc(var(--nav-h) + 4px);
+    font-size:13.5px;max-width:96px;padding:6px 10px 7px;
+    border-radius:14px 14px 3px 14px;
+  }
+  .dog-bubble::before{right:-11px;bottom:7px;border-width:7px 0 7px 11px}
+  .dog-bubble::after{right:-8px;bottom:8.5px;border-width:5.5px 0 5.5px 8px}
+}
+
 /* Color pop #2 — a few confetti bits scattered in the quiet gap
    above the headline, under the nav. */
 .hero-confetti{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible}
@@ -561,17 +622,17 @@ body.ui-mode .h-badge{background:var(--mint)}
 .pc-frame{
   position:relative;
   aspect-ratio:4/3;
-  border-radius:14px;
+  border-radius:20px;
   overflow:hidden;
-  background:var(--frame-bg, #F7F7F5);
+  background:var(--frame-bg, color-mix(in srgb, var(--card-accent,var(--coral)) 16%, #FFFDF8));
   box-shadow:0 1px 2px rgba(12,12,12,.06),0 14px 34px -12px rgba(12,12,12,.18);
   transform:rotate(0deg);
   transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-radius .45s var(--ease);
 }
 .pc:nth-child(4n+1) .pc-frame{transform:rotate(-.6deg)}
-.pc:nth-child(4n+2) .pc-frame{transform:rotate(.5deg);border-radius:18px}
+.pc:nth-child(4n+2) .pc-frame{transform:rotate(.5deg);border-radius:26px}
 .pc:nth-child(4n+3) .pc-frame{transform:rotate(.35deg)}
-.pc:nth-child(4n+4) .pc-frame{transform:rotate(-.45deg);border-radius:10px}
+.pc:nth-child(4n+4) .pc-frame{transform:rotate(-.45deg);border-radius:16px}
 .pc:hover .pc-frame{transform:translateY(-6px) rotate(0deg);box-shadow:0 2px 4px rgba(12,12,12,.06),0 26px 50px -16px rgba(12,12,12,.26)}
 @media(prefers-reduced-motion: reduce){
   .pc-frame,.pc:nth-child(4n+1) .pc-frame,.pc:nth-child(4n+2) .pc-frame,.pc:nth-child(4n+3) .pc-frame,.pc:nth-child(4n+4) .pc-frame{transform:none}
@@ -584,19 +645,29 @@ body.ui-mode .h-badge{background:var(--mint)}
    DOM order, so it only ever peeks out past the frame's edge. */
 .pc::before{
   content:'';position:absolute;pointer-events:none;
-  width:clamp(90px,32%,170px);aspect-ratio:1;
+  width:clamp(100px,36%,190px);aspect-ratio:1;
   border-radius:42% 58% 53% 47%/58% 44% 56% 42%;
   background:var(--card-accent,var(--coral));
-  opacity:.16;
-  top:-22px;right:-16px;
+  opacity:.92;
+  top:-26px;right:-22px;
+  transition:transform .45s var(--ease);
 }
-.pc:nth-child(even)::before{right:auto;left:-16px}
-@media(max-width:640px){.pc::before{display:none}}
+.pc:nth-child(even)::before{right:auto;left:-22px}
+.pc:hover::before{transform:scale(1.08) rotate(6deg)}
+@media(prefers-reduced-motion: reduce){.pc:hover::before{transform:none}}
+@media(max-width:640px){
+  .pc::before{width:clamp(64px,24%,96px);top:-14px;right:-10px}
+  .pc:nth-child(even)::before{left:-10px}
+}
 
 .pc-img,.pc-video{
-  position:absolute;inset:0;
-  width:100%;height:100%;
+  position:absolute;inset:11px;
+  width:calc(100% - 22px);height:calc(100% - 22px);
   object-fit:cover;
+  border-radius:12px;
+}
+@media(max-width:640px){
+  .pc-img,.pc-video{inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:9px}
 }
 .pc-contain{object-fit:contain}
 .pc-img{transition:transform .8s var(--ease)}
