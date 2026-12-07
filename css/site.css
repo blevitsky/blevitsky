@@ -109,6 +109,54 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 .nav-game:hover{background:var(--ink);transform:translateY(-1px)}
 .nav-game svg{flex-shrink:0}
 
+/* ── Playful doodle kit — hand-drawn accents, used sparingly.
+   Not a serious design system; just a few sketchy touches so the
+   site doesn't feel like it was assembled entirely from a component
+   library. ── */
+.nav-right{position:relative}
+.doodle-poke{
+  position:absolute;top:100%;right:-2px;margin-top:2px;
+  display:flex;align-items:flex-start;gap:3px;
+  color:var(--coral-text);pointer-events:none;
+  animation:doodleBob 2.6s ease-in-out infinite;
+}
+.doodle-poke svg{width:44px;height:34px;flex-shrink:0;margin-top:-4px}
+.doodle-poke span{
+  font-family:'Caveat',cursive;font-size:18px;font-weight:700;
+  white-space:nowrap;transform:rotate(-5deg);margin-top:11px;
+}
+@keyframes doodleBob{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(3px)}
+}
+@media(max-width:600px){.doodle-poke{display:none}}
+@media(prefers-reduced-motion: reduce){.doodle-poke{animation:none}}
+
+.hm-sparkle{
+  width:.62em;height:.62em;display:inline-block;vertical-align:.1em;
+  margin-right:3px;color:var(--coral-text);
+  animation:sparkleTwinkle 2.4s ease-in-out infinite;
+}
+@keyframes sparkleTwinkle{
+  0%,100%{transform:scale(1) rotate(0deg);opacity:.85}
+  50%{transform:scale(1.25) rotate(16deg);opacity:1}
+}
+@media(prefers-reduced-motion: reduce){.hm-sparkle{animation:none}}
+
+/* Rubber-stamp badge on the flagship card — plays the "ship it"
+   metric as a sticker instead of burying it in the card copy. */
+.pc-stamp{
+  position:absolute;top:16px;right:16px;z-index:2;
+  width:84px;height:84px;
+  filter:drop-shadow(0 6px 14px rgba(12,12,12,.3));
+  transform:rotate(-11deg);
+  transition:transform .4s var(--ease);
+}
+.pc-premier-card:hover .pc-stamp{transform:rotate(-3deg) scale(1.06)}
+.pc-stamp svg{width:100%;height:100%}
+@media(max-width:640px){.pc-stamp{width:64px;height:64px;top:10px;right:10px}}
+@media(prefers-reduced-motion: reduce){.pc-premier-card:hover .pc-stamp{transform:rotate(-11deg)}}
+
 /* Hamburger */
 .burger{
   display:none;
@@ -4056,62 +4104,6 @@ html.intro-pending .hero .hm-cred{
 }
 
 /* ══════════════════════════════════════
-   CORNER CHARACTERS — persistent, interactive
-══════════════════════════════════════ */
-.corner-pixel{
-  position:fixed;bottom:20px;z-index:150;
-  width:52px;height:52px;
-  cursor:pointer;
-  filter:drop-shadow(0 6px 14px rgba(12,12,12,.18));
-  transition:transform .2s var(--ease);
-}
-.corner-pixel:hover{transform:scale(1.08) translateY(-3px)}
-.corner-pixel:active{transform:scale(.97)}
-.corner-pixel svg{width:100%;height:100%;display:block}
-.corner-pixel-left{left:20px}
-.corner-pixel-right{right:20px}
-
-/* Drum-Ben gets a bigger stage — it's a whole kit, not one icon */
-.corner-pixel-grand{width:88px;height:88px;bottom:16px}
-.corner-pixel-leaving{
-  opacity:0 !important;
-  transform:scale(.85) translateY(12px) !important;
-  transition:opacity .25s var(--ease), transform .25s var(--ease) !important;
-  pointer-events:none;
-}
-
-@keyframes drumHitL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-22deg)}}
-@keyframes drumHitR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(22deg)}}
-.drum-arm-l2{transform-origin:10.5px 14px}
-.drum-arm-r2{transform-origin:21.5px 13px}
-.corner-pixel.drumming .drum-arm-l2{animation:drumHitL 240ms ease-in-out infinite}
-.corner-pixel.drumming .drum-arm-r2{animation:drumHitR 240ms ease-in-out infinite .12s}
-/* Kick and snare drumheads flex slightly on impact for extra punch */
-.kick-head,.snare-head{transform-origin:center;transform-box:fill-box}
-.corner-pixel.drumming .kick-head{animation:headHit 480ms ease-in-out infinite}
-.corner-pixel.drumming .snare-head{animation:headHit 480ms ease-in-out infinite .24s}
-@keyframes headHit{0%,80%,100%{transform:scale(1)}88%{transform:scale(.9)}}
-.cymbal-crash{transform-origin:27.4px 9.4px;transform-box:fill-box}
-.corner-pixel.drumming .cymbal-crash{animation:cymbalShake 240ms ease-in-out infinite}
-@keyframes cymbalShake{0%,100%{transform:rotate(0deg)}50%{transform:rotate(6deg)}}
-
-@media(max-width:640px){
-  .corner-pixel{width:38px;height:38px;bottom:14px}
-  .corner-pixel-grand{width:64px;height:64px;bottom:12px}
-  .corner-pixel-left{left:14px}
-  .corner-pixel-right{right:14px}
-}
-@media(prefers-reduced-motion: reduce){
-  .corner-pixel{transition:none}
-  .corner-pixel:hover{transform:none}
-  .corner-pixel.drumming .drum-arm-l2,
-  .corner-pixel.drumming .drum-arm-r2,
-  .corner-pixel.drumming .kick-head,
-  .corner-pixel.drumming .snare-head,
-  .corner-pixel.drumming .cymbal-crash{animation:none}
-}
-
-/* ══════════════════════════════════════
    FOOTER NAV (multi-page)
 ══════════════════════════════════════ */
 .page-foot-nav{
@@ -4573,7 +4565,6 @@ html.intro-pending .hero .hm-cred{
 
 /* ═══════════════════════════════════════
    WELCOME CHAT — bottom-left on every page
-   (drumBen already owns bottom-right, home only)
 ═══════════════════════════════════════ */
 .chat-fab{
   position:fixed;left:24px;bottom:24px;z-index:60;
