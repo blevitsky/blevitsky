@@ -190,10 +190,15 @@ var GUIDES = {}; DATA.guides.forEach(function (g) { GUIDES[g.id] = g; });
 
 /* ---------- state (saved on this device only) ---------- */
 var KEY = 'soothe-v1';
+var FRAMED = /[?&]framed/.test(location.search);
 function fresh() { return { onboarded: false, intents: ['people'], topics: [], feeling: 'mixed', who: 'anon', firstName: '', share: 'type', time: '5', checkin: 'weekly', counsel: false, guide: false, joined: [], week: [], done: {}, worries: [], letGo: [], moods: {}, posts: {}, replies: {}, related: {}, reflect: {}, mentorHello: false }; }
 var S = fresh();
-try { var raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+/* Embedded in the portfolio: always start at the welcome screen, and never read or write
+   this device's real saved progress — the demo should look the same for every visitor. */
+if (!FRAMED) {
+  try { var raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
+}
+function save() { if (FRAMED) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
 /* ---------- helpers ---------- */
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

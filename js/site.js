@@ -252,7 +252,7 @@ function buildCS(id) {
         <div class="cs-block cs-still-live cs-fullbleed">
           <div class="cs-still-live-label">Try it — this is the actual build</div>
           <div class="cs-still-live-frame" id="${frameId}">
-            <iframe src="${s.appSrc}${s.appSrc.includes('?') ? '&' : '?'}framed" title="Soothe — interactive prototype" loading="lazy"></iframe>
+            <iframe src="${s.appSrc}${s.appSrc.includes('?') ? '&' : '?'}framed&v=20261207b" title="Soothe — interactive prototype" loading="lazy"></iframe>
           </div>
           <p class="cs-still-live-hint">Fully interactive, not a recording — check in, breathe, then look at Progress.</p>
         </div>`;
