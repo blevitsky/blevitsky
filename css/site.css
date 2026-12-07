@@ -187,34 +187,39 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 @media(max-width:760px){.hero-confetti{display:none}}
 @media(prefers-reduced-motion: reduce){.hc{animation:none}}
 
-/* Color pop #3 — the cat, perched at the top of the work section on
-   a bright backdrop blob instead of floating on bare background.
-   Smaller than the hero dog on purpose. Anchored to the section's
-   own top padding, not its (much longer) bottom edge. */
-.work-doodle-cat{
-  position:absolute;left:1.5%;top:22px;z-index:1;
-  width:clamp(150px,17vw,258px);
+/* Color pop #3 — the cat, tucked into the hero's own bottom-left
+   corner whitespace. Lives inside .hero, which clips overflow, so
+   it can never spill onto the project grid below it. On bare
+   background, no backdrop shape — plain accent, same weight as the
+   footer car sticker. */
+.hero-doodle-cat{
+  position:absolute;left:1%;bottom:4px;z-index:1;
+  width:clamp(96px,10vw,148px);
   pointer-events:none;user-select:none;
 }
-.work-doodle-cat img{
+.hero-doodle-cat img{
   position:relative;z-index:1;width:100%;display:block;
-  filter:drop-shadow(0 14px 22px rgba(12,12,12,.3));
-  transform:rotate(-7deg);
+  filter:drop-shadow(0 10px 16px rgba(12,12,12,.22));
+  transform:rotate(-6deg);
   transition:transform .4s var(--ease);
 }
-.section:hover .work-doodle-cat img{transform:rotate(-3deg)}
-.wdc-pop{
-  position:absolute;left:16%;bottom:10%;z-index:0;
-  width:70%;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,var(--lime),var(--mint) 78%);
-}
+.hero:hover .hero-doodle-cat img{transform:rotate(-2deg)}
 .wdc-burst{
-  position:absolute;top:4px;left:10px;z-index:2;
-  font-family:'Caveat',cursive;font-weight:700;font-size:15px;
+  position:absolute;top:-6px;left:4px;z-index:2;
+  font-family:'Caveat',cursive;font-weight:700;font-size:14px;
   color:var(--coral-text);transform:rotate(-8deg);white-space:nowrap;
 }
-@media(max-width:900px){.work-doodle-cat{width:clamp(110px,15vw,180px)}}
-@media(max-width:760px){.work-doodle-cat{display:none}}
+@media(max-width:760px){.hero-doodle-cat{display:none}}
+
+/* Color pop #4 — a couple of small accent dots by the "Visual work"
+   sub-gallery heading, echoing the hero confetti further down the
+   page instead of leaving all the color at the top. */
+.vw-pop{position:relative;display:inline-block}
+.vw-pop::before,.vw-pop::after{
+  content:'';position:absolute;border-radius:50%;
+}
+.vw-pop::before{top:-10px;left:-14px;width:7px;height:7px;background:var(--lime)}
+.vw-pop::after{top:-4px;left:-26px;width:4px;height:4px;background:var(--mint)}
 
 /* Car sticker — stuck on the dark footer card instead of crowding
    the hero copy. */
@@ -596,6 +601,22 @@ body.ui-mode .h-badge{background:var(--mint)}
 @media(prefers-reduced-motion: reduce){
   .pc-frame,.pc:nth-child(4n+1) .pc-frame,.pc:nth-child(4n+2) .pc-frame,.pc:nth-child(4n+3) .pc-frame,.pc:nth-child(4n+4) .pc-frame{transform:none}
 }
+
+/* Color pop #5 — a soft blob tucked behind each frame's corner,
+   colored from that project's own --card-accent (already used for
+   its kind label and title), so the pop is always the project's own
+   brand color, never arbitrary. Sits behind the opaque frame via
+   DOM order, so it only ever peeks out past the frame's edge. */
+.pc::before{
+  content:'';position:absolute;pointer-events:none;
+  width:clamp(90px,32%,170px);aspect-ratio:1;
+  border-radius:42% 58% 53% 47%/58% 44% 56% 42%;
+  background:var(--card-accent,var(--coral));
+  opacity:.16;
+  top:-22px;right:-16px;
+}
+.pc:nth-child(even)::before{right:auto;left:-16px}
+@media(max-width:640px){.pc::before{display:none}}
 
 .pc-img,.pc-video{
   position:absolute;inset:0;
