@@ -157,40 +157,24 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 @media(max-width:640px){.pc-stamp{width:64px;height:64px;top:10px;right:10px}}
 @media(prefers-reduced-motion: reduce){.pc-premier-card:hover .pc-stamp{transform:rotate(-11deg)}}
 
-/* Doodle cast — a couple of hand-picked, slightly-too-real touches
-   living in the margins of the hero and the footer. Not icons, not
-   stock art: Laila heckling from the corner (the actual headline
-   doodle — sized to read as a dog, not a cropped sliver next to the
-   nav), a sketch of the dogs mentioned two lines up, and a sticker
-   that doesn't explain itself. Decorative only — aria-hidden, no
-   layout dependency. */
+/* Doodle cast — a hand-picked, slightly-too-real touch living in
+   the hero's top-right corner: the sketch of the dogs the tagline
+   mentions two lines up. Decorative only — aria-hidden, no layout
+   dependency. */
 .hero-doodle{position:absolute;pointer-events:none;user-select:none;z-index:2}
 
-.hero-doodle-laila{
-  top:calc(var(--nav-h) + 6px);right:-1%;
-  width:clamp(180px,20vw,300px);
-  transform-origin:65% 80%;
-  filter:drop-shadow(0 16px 26px rgba(12,12,12,.22));
-  animation:lailaYell 3.2s ease-in-out infinite;
-}
-@keyframes lailaYell{
-  0%,100%{transform:rotate(-3deg)}
-  12%{transform:rotate(4deg) scale(1.03)}
-  24%{transform:rotate(-5deg)}
-  36%{transform:rotate(2deg) scale(1.02)}
-  48%,100%{transform:rotate(-3deg)}
-}
 .hero-doodle-dog{
-  left:auto;right:24%;top:auto;bottom:-14px;
-  width:clamp(64px,7vw,96px);
-  transform:rotate(7deg);
-  filter:drop-shadow(0 8px 14px rgba(12,12,12,.14)) opacity(.92);
+  top:calc(var(--nav-h) + 6px);right:0;
+  width:clamp(190px,21vw,320px);
+  transform-origin:65% 80%;
+  transform:rotate(5deg);
+  filter:drop-shadow(0 16px 26px rgba(12,12,12,.2));
+  transition:transform .4s var(--ease);
 }
+.hero:hover .hero-doodle-dog{transform:rotate(2deg)}
 @media(max-width:860px){
-  .hero-doodle-laila{width:120px;top:calc(var(--nav-h) + 2px);right:0}
-  .hero-doodle-dog{display:none}
+  .hero-doodle-dog{width:140px;top:calc(var(--nav-h) + 2px);right:0}
 }
-@media(prefers-reduced-motion: reduce){.hero-doodle-laila{animation:none}}
 
 /* Car sticker — stuck on the dark footer card instead of crowding
    the hero copy. */
@@ -298,10 +282,10 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
   .hero.hero-min{padding:calc(var(--nav-h) + 28px) 5% 20px}
 }
 @media(max-width:860px){
-  /* Keep the hero copy clear of Laila's corner once she's pinned
-     up there at mobile sizes — without this the headline wraps
-     straight under her. */
-  .hero.hero-min{padding-right:calc(5% + 116px)}
+  /* Keep the hero copy clear of the dog sketch pinned in the
+     corner at mobile sizes — without this the headline wraps
+     straight under it. */
+  .hero.hero-min{padding-right:calc(5% + 136px)}
 }
 
 .wm{
