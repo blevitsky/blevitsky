@@ -251,15 +251,10 @@ function buildCS(id) {
       html += `
         <div class="cs-block cs-still-live cs-fullbleed">
           <div class="cs-still-live-label">Try it — this is the actual build</div>
-          <div class="cs-still-live-devices" role="group" aria-label="Preview size">
-            <button type="button" class="cs-device-btn active" data-device="phone" onclick="setStillDevice('${frameId}','phone',this)">Phone</button>
-            <button type="button" class="cs-device-btn" data-device="tablet" onclick="setStillDevice('${frameId}','tablet',this)">Tablet</button>
-            <button type="button" class="cs-device-btn" data-device="desktop" onclick="setStillDevice('${frameId}','desktop',this)">Desktop</button>
+          <div class="cs-still-live-frame" id="${frameId}">
+            <iframe src="${s.appSrc}${s.appSrc.includes('?') ? '&' : '?'}framed" title="Soothe — interactive prototype" loading="lazy"></iframe>
           </div>
-          <div class="cs-still-live-frame" id="${frameId}" data-device="phone">
-            <iframe src="${s.appSrc}" title="Soothe — interactive prototype" loading="lazy"></iframe>
-          </div>
-          <p class="cs-still-live-hint">Fully interactive, not a recording — check in, breathe, then look at Progress. The size toggle shows the same build's tablet and desktop layouts, not just a stretched phone screen.</p>
+          <p class="cs-still-live-hint">Fully interactive, not a recording — check in, breathe, then look at Progress.</p>
         </div>`;
     }
     else if (s.type === 'flow-steps') {
@@ -992,16 +987,6 @@ function closeCS() {
   document.body.style.overflow = '';
 }
 
-/* ─── Soothe live-embed device toggle — swaps the iframe wrapper's
-   width so the same build's tablet/desktop CSS breakpoints kick in,
-   instead of only ever showing the stretched phone layout. ─── */
-function setStillDevice(frameId, device, btn) {
-  const frame = document.getElementById(frameId);
-  if (!frame) return;
-  frame.dataset.device = device;
-  const group = btn.parentElement;
-  group.querySelectorAll('.cs-device-btn').forEach(b => b.classList.toggle('active', b === btn));
-}
 
 /* ─── Lightbox ─── */
 function zoomImg(img) {
