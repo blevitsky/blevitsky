@@ -4070,15 +4070,39 @@ body.ui-mode .h-badge{background:var(--mint)}
 .cs-layer[data-current="soothe"]{
   background-color:var(--bg);
   background-image:
-    radial-gradient(620px 520px at 100% 0%, rgba(201,188,235,.68), transparent 58%),
-    radial-gradient(560px 480px at -12% 18%, rgba(247,219,202,.72), transparent 58%),
-    radial-gradient(600px 500px at 106% 42%, rgba(218,232,213,.7), transparent 56%),
-    radial-gradient(540px 460px at -10% 60%, rgba(201,188,235,.6), transparent 56%),
-    radial-gradient(600px 500px at 104% 82%, rgba(247,219,202,.65), transparent 56%);
-  background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,repeat-y;
-  background-size:100% 820px,100% 820px,100% 820px,100% 820px,100% 820px;
-  background-position:top,top,top,top,top;
-  background-attachment:local,local,local,local,local;
+    radial-gradient(520px 460px at 100% 0%, rgba(201,188,235,.72), transparent 56%),
+    radial-gradient(480px 420px at -14% 14%, rgba(247,219,202,.76), transparent 55%),
+    radial-gradient(500px 440px at 108% 32%, rgba(218,232,213,.74), transparent 54%),
+    radial-gradient(460px 400px at -12% 50%, rgba(201,188,235,.66), transparent 54%),
+    radial-gradient(500px 440px at 106% 68%, rgba(247,219,202,.7), transparent 54%),
+    radial-gradient(460px 400px at -10% 86%, rgba(218,232,213,.64), transparent 54%);
+  background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,repeat-y;
+  background-size:100% 520px,100% 520px,100% 520px,100% 520px,100% 520px,100% 520px;
+  background-position:top,top,top,top,top,top;
+  background-attachment:local,local,local,local,local,local;
+}
+
+/* ── Soothe — role bar becomes a row of solid-tinted chips instead
+   of plain label/value text, and every plain chapter headline gets
+   a confident colored keyline + mark instead of floating on gray. ── */
+.cs-layer[data-current="soothe"] .cs-role-bar{
+  border:none;gap:16px;padding:0;margin:40px 0 44px;
+}
+.cs-layer[data-current="soothe"] .cs-role-item{
+  padding:20px 22px;border-radius:18px;
+  background:var(--rb-tint);
+}
+.cs-layer[data-current="soothe"] .cs-role-item:nth-child(4n+1){--rb-tint:#F7DBCA}
+.cs-layer[data-current="soothe"] .cs-role-item:nth-child(4n+2){--rb-tint:#DAE8D5}
+.cs-layer[data-current="soothe"] .cs-role-item:nth-child(4n+3){--rb-tint:#E4DCF3}
+.cs-layer[data-current="soothe"] .cs-role-item:nth-child(4n+4){--rb-tint:#F3E7D8}
+.cs-layer[data-current="soothe"] .cs-role-label{
+  color:rgba(12,12,12,.5);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.06em;
+}
+.cs-layer[data-current="soothe"] .cs-role-value{font-weight:600}
+
+.cs-layer[data-current="soothe"] .cs-block.cs-split:not(.cs-block--first) .cs-split-l{
+  position:relative;padding-left:20px;border-left:3px solid #8F7DC6;
 }
 .cs-layer[data-current="soothe"] .cs-chapter-divider{
   background:
