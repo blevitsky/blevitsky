@@ -1625,7 +1625,7 @@ body.ui-mode .h-badge{background:var(--mint)}
 .cs-still-live{
   display:flex;flex-direction:column;align-items:center;
 }
-.cs-still-live.cs-fullbleed{padding-left:5%;padding-right:5%}
+.cs-still-live.cs-fullbleed{padding-left:clamp(24px,5cqw,80px);padding-right:clamp(24px,5cqw,80px)}
 .cs-still-live-label{
   font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
   color:var(--ink60);margin-bottom:20px;
@@ -4041,7 +4041,13 @@ body.ui-mode .h-badge{background:var(--mint)}
    Reusable by any case study via s.variant==='divider' on a
    chapter section. ── */
 .cs-chapter-divider{
-  padding:84px 7% 92px;
+  /* Percentage padding resolves against this element's own
+     containing block (.cs-content's narrow content box), not
+     against the full-bleed width it actually renders at -- so a
+     plain "7%" ends up far too small here. Use cqw (resolves
+     against .cs-layer, the real container) so the gutter matches
+     the rest of the page instead of letting text run to the edge. */
+  padding:84px clamp(24px,5cqw,80px) 92px;
   color:#fff;
   position:relative;
   overflow:hidden;
@@ -4088,18 +4094,18 @@ body.ui-mode .h-badge{background:var(--mint)}
 .cs-layer[data-current="soothe"] .cs-role-bar{
   border:none;gap:16px;padding:0;margin:40px 0 44px;
 }
-.cs-layer[data-current="soothe"] .cs-role-item{
+.cs-layer[data-current="soothe"] .cs-role-bar .cs-role-item{
   padding:20px 22px;border-radius:18px;
   background:var(--rb-tint);
 }
-.cs-layer[data-current="soothe"] .cs-role-item:nth-child(4n+1){--rb-tint:#F7DBCA}
-.cs-layer[data-current="soothe"] .cs-role-item:nth-child(4n+2){--rb-tint:#DAE8D5}
-.cs-layer[data-current="soothe"] .cs-role-item:nth-child(4n+3){--rb-tint:#E4DCF3}
-.cs-layer[data-current="soothe"] .cs-role-item:nth-child(4n+4){--rb-tint:#F3E7D8}
-.cs-layer[data-current="soothe"] .cs-role-label{
+.cs-layer[data-current="soothe"] .cs-role-bar .cs-role-item:nth-child(4n+1){--rb-tint:#F7DBCA}
+.cs-layer[data-current="soothe"] .cs-role-bar .cs-role-item:nth-child(4n+2){--rb-tint:#DAE8D5}
+.cs-layer[data-current="soothe"] .cs-role-bar .cs-role-item:nth-child(4n+3){--rb-tint:#E4DCF3}
+.cs-layer[data-current="soothe"] .cs-role-bar .cs-role-item:nth-child(4n+4){--rb-tint:#F3E7D8}
+.cs-layer[data-current="soothe"] .cs-role-bar .cs-role-label{
   color:rgba(12,12,12,.5);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.06em;
 }
-.cs-layer[data-current="soothe"] .cs-role-value{font-weight:600}
+.cs-layer[data-current="soothe"] .cs-role-bar .cs-role-value{font-weight:600}
 
 .cs-layer[data-current="soothe"] .cs-block.cs-split:not(.cs-block--first) .cs-split-l{
   position:relative;padding-left:20px;border-left:3px solid #8F7DC6;
