@@ -1616,8 +1616,10 @@ body.ui-mode .h-badge{background:var(--mint)}
   filter:drop-shadow(0 20px 40px rgba(0,0,0,.14)) drop-shadow(0 5px 10px rgba(0,0,0,.08));
 }
 
-/* ── Still — live prototype embed, no fake device bezel
-   (the app itself already renders its own status bar/UI). ── */
+/* ── Still — live prototype embed, with a real device shell
+   per mode (phone gets a bezel + Dynamic Island, tablet a
+   lighter bezel, desktop a browser-chrome bar) so switching
+   modes actually looks like switching devices. ── */
 .cs-still-live{
   display:flex;flex-direction:column;align-items:center;
 }
@@ -1634,30 +1636,59 @@ body.ui-mode .h-badge{background:var(--mint)}
   transition:background .15s,color .15s;
 }
 .cs-device-btn.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* Phone (default): dark bezel + Dynamic Island, like the
+   .iphone-shot-frame pattern used for static screenshots. */
 .cs-still-live-frame{
-  width:100%;max-width:460px;height:min(820px,70vh);
-  border-radius:28px;
-  overflow:hidden;
-  box-shadow:0 24px 56px rgba(0,0,0,.16);
-  border:1px solid var(--ink10);
-  transition:max-width .35s cubic-bezier(.22,1,.36,1),height .35s cubic-bezier(.22,1,.36,1),border-radius .35s;
+  position:relative;
+  width:100%;max-width:300px;height:min(620px,70vh);
+  background:#0C0C0C;border-radius:44px;padding:11px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.06), 0 24px 56px rgba(0,0,0,.2);
+  transition:max-width .35s cubic-bezier(.22,1,.36,1),height .35s cubic-bezier(.22,1,.36,1),
+    border-radius .35s,padding .35s,background .35s;
 }
-.cs-still-live-frame[data-device="tablet"]{
-  max-width:760px;height:min(740px,66vh);border-radius:20px;
-}
-.cs-still-live-frame[data-device="desktop"]{
-  max-width:1040px;height:min(680px,62vh);border-radius:14px;
+.cs-still-live-frame::before{
+  content:"";position:absolute;z-index:3;top:24px;left:50%;transform:translateX(-50%);
+  width:76px;height:20px;border-radius:99px;background:#000;
+  transition:all .35s cubic-bezier(.22,1,.36,1);
 }
 .cs-still-live-frame iframe{
   width:100%;height:100%;border:0;display:block;
+  border-radius:33px;background:#f3f2f2;
 }
+
+/* Tablet: lighter aluminum-style bezel, no island — just a
+   small front-camera dot centered in the top edge. */
+.cs-still-live-frame[data-device="tablet"]{
+  max-width:620px;height:min(720px,66vh);
+  background:#2b2b2e;border-radius:26px;padding:16px;
+}
+.cs-still-live-frame[data-device="tablet"]::before{
+  top:7px;width:7px;height:7px;border-radius:50%;background:#555;
+}
+.cs-still-live-frame[data-device="tablet"] iframe{border-radius:12px}
+
+/* Desktop: browser-window chrome (traffic-light dots + a bar)
+   instead of a phone bezel, so it reads as a different device
+   rather than a bigger phone. */
+.cs-still-live-frame[data-device="desktop"]{
+  max-width:1040px;height:min(680px,62vh);
+  background:#e3e3e6;border-radius:12px;padding:34px 0 0;
+  box-shadow:0 0 0 1px rgba(0,0,0,.08), 0 24px 56px rgba(0,0,0,.16);
+}
+.cs-still-live-frame[data-device="desktop"]::before{
+  top:13px;left:18px;transform:none;
+  width:8px;height:8px;border-radius:50%;background:#dd6b5c;
+  box-shadow:18px 0 0 #e3b94f, 36px 0 0 #6cb05c;
+}
+.cs-still-live-frame[data-device="desktop"] iframe{border-radius:0}
+
 .cs-still-live-hint{
   margin-top:18px;font-size:12.5px;color:var(--ink60);text-align:center;max-width:420px;
 }
 @media(max-width:640px){
-  .cs-still-live-frame{max-width:300px;height:min(620px,58vh)}
   .cs-still-live-frame[data-device="tablet"]{max-width:100%;height:min(560px,56vh)}
-  .cs-still-live-frame[data-device="desktop"]{max-width:100%;height:min(520px,52vh)}
+  .cs-still-live-frame[data-device="desktop"]{max-width:100%;height:min(480px,50vh)}
 }
 
 /* ── Watch screen gallery ── */
