@@ -3931,8 +3931,8 @@ body.ui-mode .h-badge{background:var(--mint)}
 .cs-ds-components{display:flex;flex-wrap:wrap;gap:28px 32px}
 .cs-ds-comp{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .cs-ds-comp-preview{
-  display:flex;align-items:center;justify-content:center;
-  min-height:72px;padding:14px 10px;
+  display:flex;align-items:center;justify-content:flex-start;
+  min-height:72px;padding:14px 0;
 }
 .cs-ds-comp-caption{font-size:12px;color:var(--ink60);font-weight:500}
 .cs-ds-comp-btn{
@@ -3991,6 +3991,16 @@ body.ui-mode .h-badge{background:var(--mint)}
     radial-gradient(420px 340px at -6% 22%, rgba(247,219,202,.5), transparent 62%),
     radial-gradient(520px 420px at 100% 55%, rgba(228,220,243,.45), transparent 60%),
     var(--bg);
+}
+
+/* ── PREMIER's real site sets headings and buttons in a bold,
+   heavily-rounded display face (visible in the live screenshots) —
+   closer to Poppins than this portfolio's own Montserrat/Inter.
+   Scoped to just the design-system preview so the rest of the case
+   study keeps the site's normal type. ── */
+.cs-layer[data-current="premier"] .cs-ds-type-sample,
+.cs-layer[data-current="premier"] .cs-ds-comp-btn{
+  font-family:'Poppins',sans-serif;font-weight:800;
 }
 
 /* ══════════════════════════════════════

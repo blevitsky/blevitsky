@@ -124,14 +124,14 @@
       ],
       "spacing": [8, 16, 24, 30, 48, 64],
       "radius": [
-        { "name": "Button", "value": "4px" },
-        { "name": "Card", "value": "12px" },
+        { "name": "Button", "value": "999px" },
+        { "name": "Card", "value": "20px" },
         { "name": "Sector tag", "value": "999px" }
       ],
       "components": [
-        { "variant": "button", "name": "Primary CTA", "label": "View Projects", "bg": "#174D7B", "fg": "#fff", "radius": "4px" },
+        { "variant": "button", "name": "Primary CTA", "label": "View Projects", "bg": "#174D7B", "fg": "#fff", "radius": "999px" },
         { "variant": "chip", "name": "Sector tag", "label": "Healthcare", "bg": "#E7EFF5", "fg": "#174D7B", "radius": "999px" },
-        { "variant": "card", "name": "Project card", "label": "Reno Office", "sub": "Commercial · 2026", "top": "#1A2B48", "bg": "#fff", "radius": "12px" }
+        { "variant": "card", "name": "Project card", "label": "Reno Office", "sub": "Commercial · 2026", "top": "#1A2B48", "bg": "#fff", "radius": "20px" }
       ]
     },
     {
