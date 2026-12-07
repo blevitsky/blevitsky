@@ -3959,6 +3959,40 @@ body.ui-mode .h-badge{background:var(--mint)}
   padding:11px 16px;border:1.5px solid;min-width:200px;
 }
 
+/* ── Feature trio — three colored-icon cards, for a short list of
+   features/motivations that reads better as cards than prose
+   (inspired by a pitch-deck layout: icon in a tinted circle,
+   bold title, one line of why). ── */
+.cs-ft-head{margin-bottom:18px}
+.cs-ft-intro{margin-bottom:28px;max-width:640px}
+.cs-ft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:760px){.cs-ft-grid{grid-template-columns:1fr}}
+.cs-ft-card{
+  padding:28px 24px;border-radius:18px;
+  background:var(--ink5,rgba(12,12,12,.025));
+  border:1px solid var(--ink10);
+}
+.cs-ft-icon{
+  display:flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:50%;margin-bottom:16px;
+}
+.cs-ft-icon svg{width:21px;height:21px;color:var(--ink);opacity:.72}
+.cs-ft-title{font-family:var(--f-head);font-size:16px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.cs-ft-desc{font-size:13.5px;line-height:1.6;color:var(--ink60)}
+.cs-ft-outro{margin-top:28px;max-width:640px}
+
+/* ── Soothe-only backdrop — soft organic color blobs behind the
+   case study, echoing the project's own pitch-deck palette. Scoped
+   to this one project via the layer's data-current attribute, not
+   applied to any other case study. ── */
+.cs-layer[data-current="soothe"]{
+  background:
+    radial-gradient(480px 380px at 94% 4%, rgba(218,232,213,.55), transparent 60%),
+    radial-gradient(420px 340px at -6% 22%, rgba(247,219,202,.5), transparent 62%),
+    radial-gradient(520px 420px at 100% 55%, rgba(228,220,243,.45), transparent 60%),
+    var(--bg);
+}
+
 /* ══════════════════════════════════════
    WORK GRID — VIBE-CODED SECTION
 ══════════════════════════════════════ */

@@ -108,6 +108,26 @@ function buildCS(id) {
           </div>
         </div>`;
     }
+    else if (s.type === 'feature-trio') {
+      const icons = {
+        shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3Z"/></svg>`,
+        match: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/></svg>`,
+        guide: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`
+      };
+      const cards = (s.items || []).map((it, i) => `
+        <div class="cs-ft-card">
+          <span class="cs-ft-icon" style="background:${it.tint}">${icons[it.icon] || icons.shield}</span>
+          <h3 class="cs-ft-title">${it.title}</h3>
+          <p class="cs-ft-desc">${it.desc}</p>
+        </div>`).join('');
+      html += `
+        <div class="cs-block cs-ft">
+          ${s.headline ? `<h2 class="cs-ch-h cs-ft-head">${s.headline}</h2>` : ''}
+          ${s.intro ? `<p class="cs-p cs-ft-intro">${s.intro}</p>` : ''}
+          <div class="cs-ft-grid">${cards}</div>
+          ${s.outro ? `<p class="cs-p cs-ft-outro">${s.outro}</p>` : ''}
+        </div>`;
+    }
     else if (s.type === 'before-after') {
       const uid = 'ba' + Math.random().toString(36).slice(2, 9);
       html += `

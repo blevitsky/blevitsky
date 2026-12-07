@@ -144,10 +144,16 @@
       "attr": "Our value proposition, from the pitch"
     },
     {
-      "type": "chapter",
+      "type": "feature-trio",
       "label": "Three features",
       "headline": "Every feature had to answer one question before it earned a screen.",
-      "body": "What barrier does this remove. If nobody on the team could answer that in one sentence, it didn't ship. <strong>Anonymous circles</strong>, small moderated groups with no name attached, for the 50% who said shame was the barrier. <strong>Experience matching</strong>, two survey questions instead of a profile to write, for the 32% who couldn't find anyone relatable. <strong>Guide</strong>, an AI companion that points you toward circles and small steps, for the 24% who found existing tools confusing. We deliberately didn't build an AI therapist. Research on unmoderated peer groups shows they can do real harm, so every circle stays small and has a moderator attached from day one."
+      "intro": "What barrier does this remove? If nobody on the team could answer that in one sentence, it didn't ship.",
+      "items": [
+        { "icon": "shield", "tint": "#DAE8D5", "title": "Anonymous circles", "desc": "Small moderated groups with no name attached, for the 50% who said shame was the barrier." },
+        { "icon": "match", "tint": "#F7DBCA", "title": "Experience matching", "desc": "Two survey questions instead of a profile to write, for the 32% who couldn't find anyone relatable." },
+        { "icon": "guide", "tint": "#E4DCF3", "title": "Guide", "desc": "An AI companion that points you toward circles and small steps, for the 24% who found existing tools confusing." }
+      ],
+      "outro": "We deliberately didn't build an AI therapist. Research on unmoderated peer groups shows they can do real harm, so every circle stays small and has a moderator attached from day one."
     },
     {
       "type": "phones",
