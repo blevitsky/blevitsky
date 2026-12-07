@@ -741,6 +741,87 @@ function buildCS(id) {
           <p class="ba-caption">Embedded frame not loading? <a href="${s.src}" target="_blank" rel="noopener">Open the prototype directly</a> — it runs standalone.</p>
         </div>`;
     }
+    else if (s.type === 'design-system') {
+      const colorSwatches = (s.colors || []).map(c => `
+        <div class="cs-ds-swatch">
+          <span class="cs-ds-swatch-chip" style="background:${c.hex}"></span>
+          <div class="cs-ds-swatch-meta">
+            <span class="cs-ds-swatch-name">${c.name}</span>
+            <span class="cs-ds-swatch-hex">${c.hex}</span>
+            ${c.use ? `<span class="cs-ds-swatch-use">${c.use}</span>` : ''}
+          </div>
+        </div>`).join('');
+
+      const typeRows = (s.typeScale || []).map(t => `
+        <div class="cs-ds-type-row">
+          <span class="cs-ds-type-sample" style="font-size:${t.size};font-weight:${t.weight || 600};${t.italic ? 'font-style:italic;' : ''}">${t.sample || 'Aa'}</span>
+          <span class="cs-ds-type-label">${t.label}</span>
+          <span class="cs-ds-type-meta">${t.size} / ${t.weight || 400}</span>
+        </div>`).join('');
+
+      const spaceRow = (s.spacing || []).map(px => `
+        <div class="cs-ds-space-item">
+          <span class="cs-ds-space-bar" style="width:${px}px"></span>
+          <span class="cs-ds-space-label">${px}</span>
+        </div>`).join('');
+
+      const radiusRow = (s.radius || []).map(r => `
+        <div class="cs-ds-radius-item">
+          <span class="cs-ds-radius-box" style="border-radius:${r.value}"></span>
+          <span class="cs-ds-radius-label">${r.name} · ${r.value}</span>
+        </div>`).join('');
+
+      const compMarkup = (c) => {
+        if (c.variant === 'button') {
+          return `<button class="cs-ds-comp-btn" style="background:${c.bg || 'var(--card-accent)'};color:${c.fg || '#fff'};border-radius:${c.radius || '8px'}">${c.label || 'Button'}</button>`;
+        }
+        if (c.variant === 'chip') {
+          return `<span class="cs-ds-comp-chip" style="background:${c.bg};color:${c.fg};border-radius:${c.radius || '999px'}">${c.label}</span>`;
+        }
+        if (c.variant === 'card') {
+          return `<div class="cs-ds-comp-card" style="border-radius:${c.radius || '12px'};background:${c.bg || '#fff'};border:1px solid ${c.border || 'rgba(0,0,0,.08)'}">
+            <div class="cs-ds-comp-card-top" style="background:${c.top || '#eee'}"></div>
+            <div class="cs-ds-comp-card-body">
+              <div class="cs-ds-comp-card-title">${c.label || 'Card title'}</div>
+              ${c.sub ? `<div class="cs-ds-comp-card-sub">${c.sub}</div>` : ''}
+            </div>
+          </div>`;
+        }
+        if (c.variant === 'avatar-group') {
+          return `<div class="cs-ds-comp-avatars">${(c.colors || []).map(col => `<span class="cs-ds-comp-avatar" style="background:${col}"></span>`).join('')}</div>`;
+        }
+        if (c.variant === 'input') {
+          return `<div class="cs-ds-comp-input" style="border-radius:${c.radius || '8px'};border-color:${c.border || 'rgba(0,0,0,.15)'}">${c.label || 'Placeholder text'}</div>`;
+        }
+        return '';
+      };
+
+      const components = (s.components || []).map(c => `
+        <div class="cs-ds-comp">
+          <div class="cs-ds-comp-preview">${compMarkup(c)}</div>
+          <div class="cs-ds-comp-caption">${c.name}</div>
+        </div>`).join('');
+
+      html += `
+        <div class="cs-block cs-ds">
+          <div class="cs-ds-head">
+            ${s.label ? `<span class="cs-ds-eyebrow">${s.label}</span>` : ''}
+            <h2 class="cs-ch-h">${s.headline || 'Design system'}</h2>
+            ${s.body ? `<p class="cs-p cs-ds-intro">${s.body}</p>` : ''}
+          </div>
+
+          ${colorSwatches ? `<div class="cs-ds-group"><h3 class="cs-ds-group-h">Color</h3><div class="cs-ds-swatches">${colorSwatches}</div></div>` : ''}
+
+          ${typeRows ? `<div class="cs-ds-group"><h3 class="cs-ds-group-h">Type</h3><div class="cs-ds-type">${typeRows}</div></div>` : ''}
+
+          <div class="cs-ds-row2">
+            ${spaceRow ? `<div class="cs-ds-group"><h3 class="cs-ds-group-h">Spacing</h3><div class="cs-ds-space">${spaceRow}</div></div>` : ''}
+            ${radiusRow ? `<div class="cs-ds-group"><h3 class="cs-ds-group-h">Radius</h3><div class="cs-ds-radius">${radiusRow}</div></div>` : ''}
+          </div>
+
+          ${components ? `<div class="cs-ds-group"><h3 class="cs-ds-group-h">Components</h3><div class="cs-ds-components">${components}</div></div>` : ''}
+        </div>`;
+    }
   });
 
   html += `<div class="cs-cta-row">`;

@@ -3875,6 +3875,90 @@ body.ui-mode .h-badge{background:var(--mint)}
 .iphone-shot-label{font-size:12px;font-weight:600;color:var(--ink60);text-align:center}
 .iphone-shot-desc{font-size:12.5px;line-height:1.55;color:var(--ink60);text-align:center}
 
+/* ── Per-project design system — a real breakdown of that one
+   project's own tokens and components (colors pulled from its
+   actual screens, components rebuilt live in CSS), dropped in
+   place of a grey-box wireframe section. ── */
+.cs-ds-head{margin-bottom:28px}
+.cs-ds-eyebrow{
+  display:block;font-size:12px;font-weight:700;letter-spacing:.04em;
+  color:var(--cs-accent,var(--coral));margin-bottom:10px;
+}
+.cs-ds-intro{max-width:640px;margin-top:16px}
+.cs-ds-group{margin-top:40px}
+.cs-ds-group-h{
+  font-family:var(--f-body);font-size:13px;font-weight:700;
+  letter-spacing:.03em;color:var(--ink60);margin-bottom:18px;
+}
+.cs-ds-row2{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+@media(max-width:700px){.cs-ds-row2{grid-template-columns:1fr}}
+
+/* Color swatches */
+.cs-ds-swatches{display:flex;flex-wrap:wrap;gap:18px 28px}
+.cs-ds-swatch{display:flex;align-items:center;gap:12px;min-width:150px}
+.cs-ds-swatch-chip{
+  width:40px;height:40px;border-radius:10px;flex-shrink:0;
+  box-shadow:inset 0 0 0 1px rgba(12,12,12,.08);
+}
+.cs-ds-swatch-meta{display:flex;flex-direction:column;gap:2px}
+.cs-ds-swatch-name{font-size:13px;font-weight:600;color:var(--ink)}
+.cs-ds-swatch-hex{font-size:11.5px;color:var(--ink60);font-family:ui-monospace,monospace}
+.cs-ds-swatch-use{font-size:11px;color:var(--ink60);opacity:.8}
+
+/* Type scale */
+.cs-ds-type{display:flex;flex-direction:column;gap:16px}
+.cs-ds-type-row{
+  display:flex;align-items:baseline;gap:20px;
+  padding-bottom:14px;border-bottom:1px solid var(--ink10);
+}
+.cs-ds-type-sample{font-family:var(--f-head);color:var(--ink);line-height:1;flex-shrink:0;min-width:48px}
+.cs-ds-type-label{font-size:13px;font-weight:600;color:var(--ink);flex:1}
+.cs-ds-type-meta{font-size:11.5px;color:var(--ink60);font-family:ui-monospace,monospace;flex-shrink:0}
+
+/* Spacing scale */
+.cs-ds-space{display:flex;flex-direction:column;gap:10px}
+.cs-ds-space-item{display:flex;align-items:center;gap:12px}
+.cs-ds-space-bar{height:8px;background:var(--cs-accent,var(--coral));border-radius:3px;opacity:.55}
+.cs-ds-space-label{font-size:11.5px;color:var(--ink60);font-family:ui-monospace,monospace}
+
+/* Radius scale */
+.cs-ds-radius{display:flex;flex-direction:column;gap:12px}
+.cs-ds-radius-item{display:flex;align-items:center;gap:14px}
+.cs-ds-radius-box{width:32px;height:32px;background:var(--ink10);flex-shrink:0}
+.cs-ds-radius-label{font-size:12px;color:var(--ink60)}
+
+/* Components */
+.cs-ds-components{display:flex;flex-wrap:wrap;gap:28px 32px}
+.cs-ds-comp{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.cs-ds-comp-preview{
+  display:flex;align-items:center;justify-content:center;
+  min-height:72px;padding:14px 10px;
+}
+.cs-ds-comp-caption{font-size:12px;color:var(--ink60);font-weight:500}
+.cs-ds-comp-btn{
+  border:none;font-family:var(--f-body);font-size:14px;font-weight:600;
+  padding:12px 22px;cursor:default;
+}
+.cs-ds-comp-chip{
+  font-family:var(--f-body);font-size:12.5px;font-weight:600;
+  padding:7px 16px;display:inline-block;
+}
+.cs-ds-comp-card{overflow:hidden;width:168px}
+.cs-ds-comp-card-top{height:64px}
+.cs-ds-comp-card-body{padding:12px 14px}
+.cs-ds-comp-card-title{font-size:13px;font-weight:600;color:var(--ink)}
+.cs-ds-comp-card-sub{font-size:11.5px;color:var(--ink60);margin-top:3px}
+.cs-ds-comp-avatars{display:flex}
+.cs-ds-comp-avatar{
+  width:34px;height:34px;border-radius:50%;
+  border:2px solid var(--bg);margin-left:-10px;
+}
+.cs-ds-comp-avatar:first-child{margin-left:0}
+.cs-ds-comp-input{
+  font-family:var(--f-body);font-size:13px;color:var(--ink60);
+  padding:11px 16px;border:1.5px solid;min-width:200px;
+}
+
 /* ══════════════════════════════════════
    WORK GRID — VIBE-CODED SECTION
 ══════════════════════════════════════ */

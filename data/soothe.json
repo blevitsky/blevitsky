@@ -173,6 +173,37 @@
       "body": "Everything below is a real build: vanilla HTML, CSS, and JavaScript, no framework, no backend, state saved to the browser the person is actually using. I wanted something judges could hold and click through themselves instead of watching me narrate a prototype, so I wrote the onboarding flow, the matching logic, the circle feed, the Guide plan, and the privacy settings myself, end to end. It's not a recording. The interactive build is embedded below, it's the exact thing the judges saw."
     },
     {
+      "type": "design-system",
+      "label": "The system behind it",
+      "headline": "Soft on purpose, legible under stress",
+      "body": "A mental-health app can't look clinical or cutesy. The palette stays warm and low-saturation so nothing reads as an alert, type stays plain and large, and every primary action is a full pill so there's never ambiguity about what's tappable.",
+      "colors": [
+        { "hex": "#494166", "name": "Plum", "use": "Primary text, buttons, nav" },
+        { "hex": "#C9BCEB", "name": "Lilac", "use": "Active states, focus rings" },
+        { "hex": "#DAE8D5", "name": "Sage", "use": "Circle tags, calm accents" },
+        { "hex": "#F7DBCA", "name": "Peach", "use": "Warm accents, illustration fill" },
+        { "hex": "#FCF9F5", "name": "Cream", "use": "Page background" }
+      ],
+      "typeScale": [
+        { "label": "Display — onboarding headlines", "sample": "Aa", "size": "32px", "weight": 700 },
+        { "label": "Heading — section titles", "sample": "Aa", "size": "21px", "weight": 700 },
+        { "label": "Body — copy, chat text", "sample": "Aa", "size": "16px", "weight": 400 },
+        { "label": "Label — tags, timestamps", "sample": "Aa", "size": "12px", "weight": 600 }
+      ],
+      "spacing": [8, 12, 16, 24, 32, 48],
+      "radius": [
+        { "name": "Button / chip", "value": "999px" },
+        { "name": "Card", "value": "20px" },
+        { "name": "Avatar", "value": "50%" }
+      ],
+      "components": [
+        { "variant": "avatar-group", "name": "Circle members", "colors": ["#DAE8D5", "#F7DBCA", "#C9BCEB", "#494166"] },
+        { "variant": "button", "name": "Primary action", "label": "Get started", "bg": "#494166", "fg": "#fff", "radius": "999px" },
+        { "variant": "chip", "name": "Circle tag", "label": "Peer mentor", "bg": "#F7DBCA", "fg": "#494166", "radius": "999px" },
+        { "variant": "card", "name": "Match card", "label": "A quiet place for the small stuff", "sub": "Today · Guide plan", "top": "#DAE8D5", "bg": "#FCF9F5", "radius": "20px" }
+      ]
+    },
+    {
       "type": "phones",
       "imgs": [
         {

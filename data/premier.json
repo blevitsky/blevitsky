@@ -104,6 +104,37 @@
       }
     },
     {
+      "type": "design-system",
+      "label": "The system I shipped",
+      "headline": "What actually holds the live site together",
+      "body": "Pulled straight from the shipped pages, not a separate style guide nobody opens: the palette, type roles, spacing/radius rules, and the handful of components every page is built from.",
+      "colors": [
+        { "hex": "#174D7B", "name": "Primary navy", "use": "Buttons, nav, links" },
+        { "hex": "#3C92DB", "name": "Sky accent", "use": "Hover states, highlights" },
+        { "hex": "#1A2B48", "name": "Deep navy", "use": "Dark overlays, hero text blocks" },
+        { "hex": "#F5F6F6", "name": "Page background", "use": "Base canvas, card wells" },
+        { "hex": "#5B5D61", "name": "Secondary text", "use": "Labels, captions, metadata" }
+      ],
+      "typeScale": [
+        { "label": "Display — stat callouts", "sample": "850+", "size": "44px", "weight": 700 },
+        { "label": "Heading — section titles", "sample": "Aa", "size": "27px", "weight": 700 },
+        { "label": "Subhead — card titles", "sample": "Aa", "size": "18px", "weight": 600 },
+        { "label": "Body — paragraphs", "sample": "Aa", "size": "16px", "weight": 400 },
+        { "label": "Label — nav, tags", "sample": "AA", "size": "13px", "weight": 600 }
+      ],
+      "spacing": [8, 16, 24, 30, 48, 64],
+      "radius": [
+        { "name": "Button", "value": "4px" },
+        { "name": "Card", "value": "12px" },
+        { "name": "Sector tag", "value": "999px" }
+      ],
+      "components": [
+        { "variant": "button", "name": "Primary CTA", "label": "View Projects", "bg": "#174D7B", "fg": "#fff", "radius": "4px" },
+        { "variant": "chip", "name": "Sector tag", "label": "Healthcare", "bg": "#E7EFF5", "fg": "#174D7B", "radius": "999px" },
+        { "variant": "card", "name": "Project card", "label": "Reno Office", "sub": "Commercial · 2026", "top": "#1A2B48", "bg": "#fff", "radius": "12px" }
+      ]
+    },
+    {
       "type": "premier-images",
       "images": [
         {
