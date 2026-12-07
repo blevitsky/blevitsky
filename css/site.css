@@ -157,6 +157,51 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 @media(max-width:640px){.pc-stamp{width:64px;height:64px;top:10px;right:10px}}
 @media(prefers-reduced-motion: reduce){.pc-premier-card:hover .pc-stamp{transform:rotate(-11deg)}}
 
+/* Doodle cast — a couple of hand-picked, slightly-too-real touches
+   living in the margins of the hero and the work grid. Not icons,
+   not stock art: Laila heckling from the corner, a sketch of the
+   dogs mentioned two lines up, and a sticker that doesn't explain
+   itself. Decorative only — aria-hidden, no layout dependency. */
+.hero-doodle{position:absolute;pointer-events:none;user-select:none;z-index:1}
+
+.hero-doodle-laila{
+  top:calc(var(--nav-h) * -0.15);right:1%;
+  width:clamp(74px,9vw,118px);
+  transform-origin:70% 85%;
+  filter:drop-shadow(0 10px 18px rgba(12,12,12,.18));
+  animation:lailaYell 3.2s ease-in-out infinite;
+}
+@keyframes lailaYell{
+  0%,100%{transform:rotate(-4deg)}
+  12%{transform:rotate(5deg) scale(1.04)}
+  24%{transform:rotate(-6deg)}
+  36%{transform:rotate(3deg) scale(1.03)}
+  48%,100%{transform:rotate(-4deg)}
+}
+.hero-doodle-dog{
+  left:auto;right:6%;top:auto;bottom:-18px;
+  width:clamp(72px,8vw,108px);
+  transform:rotate(7deg);
+  filter:drop-shadow(0 8px 14px rgba(12,12,12,.14)) opacity(.92);
+}
+@media(max-width:860px){
+  .hero-doodle-laila{width:64px;top:-6px;right:2%}
+  .hero-doodle-dog{display:none}
+}
+@media(prefers-reduced-motion: reduce){.hero-doodle-laila{animation:none}}
+
+.work-doodle-car{
+  position:absolute;top:-6px;left:3.5%;z-index:1;
+  width:clamp(52px,5.5vw,78px);
+  transform:rotate(-13deg);
+  pointer-events:none;user-select:none;
+  filter:drop-shadow(0 8px 14px rgba(12,12,12,.22));
+  border-radius:10px;
+  transition:transform .4s var(--ease);
+}
+.section:hover .work-doodle-car{transform:rotate(-7deg)}
+@media(max-width:640px){.work-doodle-car{display:none}}
+
 /* Hamburger */
 .burger{
   display:none;
