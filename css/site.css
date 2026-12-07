@@ -4945,6 +4945,13 @@ html.intro-pending .hero .hm-cred{
 .cs-media-split--thumb-l{grid-template-columns:200px 1fr}
 .cs-media-split--thumb-r{grid-template-columns:1fr 200px}
 .cs-media-split--nav{grid-template-columns:1fr 380px}
+/* A full-length page screenshot (e.g. premier-home.jpg) is many times
+   taller than the looping video it's paired with — left uncapped, the
+   grid row grows to the screenshot's full height and strands the video
+   at the top of a mostly empty column. Cap the thumbnail, crop to its
+   top (the part worth previewing), and let the existing lightbox click
+   show the rest. */
+.cs-media-aside img{max-height:560px;object-fit:cover;object-position:top;height:auto}
 @media(max-width:780px){
   .cs-media-split{grid-template-columns:1fr!important;gap:14px}
   .cs-media-main{order:-1}

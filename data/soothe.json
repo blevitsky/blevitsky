@@ -192,7 +192,7 @@
       "type": "chapter",
       "label": "Building it myself",
       "headline": "I didn't want to pitch a Figma file and call it a product.",
-      "body": "Everything below is a real build: vanilla HTML, CSS, and JavaScript, no framework, no backend, state saved to the browser the person is actually using. I wanted something judges could hold and click through themselves instead of watching me narrate a prototype, so I wrote the onboarding flow, the matching logic, the circle feed, the Guide plan, and the privacy settings myself, end to end. It's not a recording. The interactive build is embedded below, it's the exact thing the judges saw."
+      "body": "This is a real build, not a Figma file: vanilla HTML, CSS, and JavaScript, no framework, no backend, state saved to the browser the person is actually using. I wanted something judges could hold and click through themselves instead of watching me narrate a prototype, so I wrote the onboarding flow, the matching logic, the circle feed, the Guide plan, and the privacy settings myself, end to end."
     },
     {
       "type": "design-system",
@@ -490,7 +490,7 @@
     {
       "type": "outcome",
       "headline": "We're the one product in this category whose success looks like churn.",
-      "body": "Soothe's mission note says it plainly: we offer accessible support, and users stay because they find a circle worth staying in, not because we've engineered them to need us. A healthy user eventually needs the product less. Most products in this space optimize against that. We wrote it into the pitch on purpose. The prototype above is the actual build, not a recording, you can walk through the exact onboarding and matching flow the judges saw."
+      "body": "Soothe's mission note says it plainly: we offer accessible support, and users stay because they find a circle worth staying in, not because we've engineered them to need us. A healthy user eventually needs the product less. Most products in this space optimize against that. We wrote it into the pitch on purpose. The onboarding and matching flow screens throughout this case study are the actual build, not a recording or a mockup, the exact thing the judges saw."
     }
   ],
   "team": [
