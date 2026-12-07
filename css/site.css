@@ -1182,14 +1182,18 @@ body.ui-mode .h-badge{background:var(--mint)}
 }
 .cs-hero-meta{
   display:flex;flex-wrap:wrap;
-  gap:20px 40px;
-  margin-top:44px;max-width:900px;
+  gap:28px 56px;
+  margin-top:48px;max-width:900px;
 }
 .cs-hero-meta .cs-role-item{flex:0 1 auto;min-width:60px}
-.cs-hero-meta .cs-role-item:last-child{flex:1 1 240px}
-.cs-hero-meta .cs-role-value{white-space:nowrap}
+.cs-hero-meta .cs-role-item:last-child{flex:1 1 240px;min-width:200px}
+.cs-hero-meta .cs-role-label{
+  font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink60);margin-bottom:8px;
+}
+.cs-hero-meta .cs-role-value{white-space:nowrap;font-size:16px;font-weight:500}
 @media(max-width:600px){
-  .cs-hero-meta{margin-top:32px;gap:16px 28px}
+  .cs-hero-meta{margin-top:36px;gap:22px 32px}
   .cs-hero-meta .cs-role-value{white-space:normal}
 }
 .cs-hero-download{
@@ -1692,10 +1696,10 @@ body.ui-mode .h-badge{background:var(--mint)}
 .cs-still-live{
   display:flex;flex-direction:column;align-items:center;
 }
-.cs-still-live.cs-fullbleed{
-  padding-left:clamp(24px, calc(min(92vw, 1360px) * .05), 80px);
-  padding-right:clamp(24px, calc(min(92vw, 1360px) * .05), 80px);
-}
+.cs-still-live.cs-fullbleed{padding-left:80px;padding-right:80px}
+@media(max-width:1100px){.cs-still-live.cs-fullbleed{padding-left:56px;padding-right:56px}}
+@media(max-width:700px){.cs-still-live.cs-fullbleed{padding-left:28px;padding-right:28px}}
+@media(max-width:480px){.cs-still-live.cs-fullbleed{padding-left:24px;padding-right:24px}}
 .cs-still-live-label{
   font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
   color:var(--ink60);margin-bottom:20px;
@@ -4081,17 +4085,19 @@ body.ui-mode .h-badge{background:var(--mint)}
   /* Percentage padding resolves against this element's own
      containing block (.cs-content's narrow content box), not
      against the full-bleed width it actually renders at -- so a
-     plain "7%" ends up far too small here. Container-query units
-     (cqw) would solve this but aren't reliable enough across
-     browsers for a layout-critical gutter, so instead compute the
-     same number directly from .cs-layer's own known formula
-     (min(92vw,1360px)) with plain vw/calc/min/clamp, which every
-     browser supports identically. */
-  padding:84px clamp(24px, calc(min(92vw, 1360px) * .05), 80px) 92px;
+     plain "7%" ends up far too small here, and neither cqw nor a
+     nested calc(min()) inside clamp() proved reliable enough
+     across real browsers for a layout-critical gutter. Plain fixed
+     padding with ordinary media-query steps has no such edge
+     cases -- it's what the rest of the gutters on this page use. */
+  padding:84px 80px 92px;
   color:#fff;
   position:relative;
   overflow:hidden;
 }
+@media(max-width:1100px){.cs-chapter-divider{padding-left:56px;padding-right:56px}}
+@media(max-width:700px){.cs-chapter-divider{padding-left:28px;padding-right:28px}}
+@media(max-width:480px){.cs-chapter-divider{padding-left:24px;padding-right:24px}}
 .cs-chapter-divider .cs-ch-eyebrow{
   font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
   opacity:.65;margin-bottom:18px;display:block;
