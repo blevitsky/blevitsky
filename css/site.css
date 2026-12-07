@@ -114,23 +114,6 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
    site doesn't feel like it was assembled entirely from a component
    library. ── */
 .nav-right{position:relative}
-.doodle-poke{
-  position:absolute;top:100%;right:-2px;margin-top:2px;
-  display:flex;align-items:flex-start;gap:3px;
-  color:var(--coral-text);pointer-events:none;
-  animation:doodleBob 2.6s ease-in-out infinite;
-}
-.doodle-poke svg{width:44px;height:34px;flex-shrink:0;margin-top:-4px}
-.doodle-poke span{
-  font-family:'Caveat',cursive;font-size:18px;font-weight:700;
-  white-space:nowrap;transform:rotate(-5deg);margin-top:11px;
-}
-@keyframes doodleBob{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(3px)}
-}
-@media(max-width:600px){.doodle-poke{display:none}}
-@media(prefers-reduced-motion: reduce){.doodle-poke{animation:none}}
 
 .hm-sparkle{
   width:.62em;height:.62em;display:inline-block;vertical-align:.1em;
@@ -175,6 +158,63 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 @media(max-width:860px){
   .hero-doodle-dog{width:140px;top:calc(var(--nav-h) + 2px);right:0}
 }
+
+/* Color pop #1 — a crooked little squiggle under the name, drawn
+   in the two accent colors the palette already has (lime, mint)
+   but almost never uses. */
+.hm-name-highlight{position:relative;display:inline-block}
+.hm-underline{
+  position:absolute;left:0;bottom:-.1em;width:100%;height:.3em;
+  overflow:visible;
+}
+
+/* Color pop #2 — a few confetti bits scattered in the quiet gap
+   above the headline, under the nav. */
+.hero-confetti{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible}
+.hc{position:absolute;border-radius:50%}
+.hc-1{top:calc(var(--nav-h) + 14px);left:1.5%;width:11px;height:11px;background:var(--lime);animation:hcFloat 4.2s ease-in-out infinite}
+.hc-2{top:calc(var(--nav-h) + 40px);left:6.5%;width:6px;height:6px;background:var(--mint);animation:hcFloat 3.4s ease-in-out infinite .4s}
+.hc-3{top:calc(var(--nav-h) + 18px);left:4.5%;width:8px;height:8px;background:var(--coral-text);opacity:.9;animation:hcFloat 3.6s ease-in-out infinite .7s}
+.hc-5{top:calc(var(--nav-h) + 52px);left:13%;width:5px;height:5px;background:var(--coral);opacity:.85;animation:hcFloat 3.8s ease-in-out infinite 1.1s}
+.hc-star{
+  top:calc(var(--nav-h) + 26px);left:9.5%;width:14px;height:14px;
+  background:var(--mint);
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  animation:hcSpin 7s linear infinite;
+}
+@keyframes hcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes hcSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media(max-width:760px){.hero-confetti{display:none}}
+@media(prefers-reduced-motion: reduce){.hc{animation:none}}
+
+/* Color pop #3 — the cat, perched at the top of the work section on
+   a bright backdrop blob instead of floating on bare background.
+   Smaller than the hero dog on purpose. Anchored to the section's
+   own top padding, not its (much longer) bottom edge. */
+.work-doodle-cat{
+  position:absolute;left:1.5%;top:22px;z-index:1;
+  width:clamp(150px,17vw,258px);
+  pointer-events:none;user-select:none;
+}
+.work-doodle-cat img{
+  position:relative;z-index:1;width:100%;display:block;
+  filter:drop-shadow(0 14px 22px rgba(12,12,12,.3));
+  transform:rotate(-7deg);
+  transition:transform .4s var(--ease);
+}
+.section:hover .work-doodle-cat img{transform:rotate(-3deg)}
+.wdc-pop{
+  position:absolute;left:16%;bottom:10%;z-index:0;
+  width:70%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--lime),var(--mint) 78%);
+}
+.wdc-burst{
+  position:absolute;top:4px;left:10px;z-index:2;
+  font-family:'Caveat',cursive;font-weight:700;font-size:15px;
+  color:var(--coral-text);transform:rotate(-8deg);white-space:nowrap;
+}
+@media(max-width:900px){.work-doodle-cat{width:clamp(110px,15vw,180px)}}
+@media(max-width:760px){.work-doodle-cat{display:none}}
 
 /* Car sticker — stuck on the dark footer card instead of crowding
    the hero copy. */
