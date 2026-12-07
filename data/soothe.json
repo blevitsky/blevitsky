@@ -149,9 +149,24 @@
       "headline": "Every feature had to answer one question before it earned a screen.",
       "intro": "What barrier does this remove? If nobody on the team could answer that in one sentence, it didn't ship.",
       "items": [
-        { "icon": "shield", "tint": "#DAE8D5", "title": "Anonymous circles", "desc": "Small moderated groups with no name attached, for the 50% who said shame was the barrier." },
-        { "icon": "match", "tint": "#F7DBCA", "title": "Experience matching", "desc": "Two survey questions instead of a profile to write, for the 32% who couldn't find anyone relatable." },
-        { "icon": "guide", "tint": "#E4DCF3", "title": "Guide", "desc": "An AI companion that points you toward circles and small steps, for the 24% who found existing tools confusing." }
+        {
+          "icon": "shield",
+          "tint": "#DAE8D5",
+          "title": "Anonymous circles",
+          "desc": "Small moderated groups with no name attached, for the 50% who said shame was the barrier."
+        },
+        {
+          "icon": "match",
+          "tint": "#F7DBCA",
+          "title": "Experience matching",
+          "desc": "Two survey questions instead of a profile to write, for the 32% who couldn't find anyone relatable."
+        },
+        {
+          "icon": "guide",
+          "tint": "#E4DCF3",
+          "title": "Guide",
+          "desc": "An AI companion that points you toward circles and small steps, for the 24% who found existing tools confusing."
+        }
       ],
       "outro": "We deliberately didn't build an AI therapist. Research on unmoderated peer groups shows they can do real harm, so every circle stays small and has a moderator attached from day one."
     },
@@ -184,29 +199,116 @@
       "headline": "Soft on purpose, legible under stress",
       "body": "A mental-health app can't look clinical or cutesy. The palette stays warm and low-saturation so nothing reads as an alert, type stays plain and large, and every primary action is a full pill so there's never ambiguity about what's tappable.",
       "colors": [
-        { "hex": "#494166", "name": "Plum", "use": "Primary text, buttons, nav" },
-        { "hex": "#C9BCEB", "name": "Lilac", "use": "Active states, focus rings" },
-        { "hex": "#DAE8D5", "name": "Sage", "use": "Circle tags, calm accents" },
-        { "hex": "#F7DBCA", "name": "Peach", "use": "Warm accents, illustration fill" },
-        { "hex": "#FCF9F5", "name": "Cream", "use": "Page background" }
+        {
+          "hex": "#494166",
+          "name": "Plum",
+          "use": "Primary text, buttons, nav"
+        },
+        {
+          "hex": "#C9BCEB",
+          "name": "Lilac",
+          "use": "Active states, focus rings"
+        },
+        {
+          "hex": "#DAE8D5",
+          "name": "Sage",
+          "use": "Circle tags, calm accents"
+        },
+        {
+          "hex": "#F7DBCA",
+          "name": "Peach",
+          "use": "Warm accents, illustration fill"
+        },
+        {
+          "hex": "#FCF9F5",
+          "name": "Cream",
+          "use": "Page background"
+        }
       ],
       "typeScale": [
-        { "label": "Display — onboarding headlines", "sample": "Aa", "size": "32px", "weight": 700 },
-        { "label": "Heading — section titles", "sample": "Aa", "size": "21px", "weight": 700 },
-        { "label": "Body — copy, chat text", "sample": "Aa", "size": "16px", "weight": 400 },
-        { "label": "Label — tags, timestamps", "sample": "Aa", "size": "12px", "weight": 600 }
+        {
+          "label": "Display — onboarding headlines",
+          "sample": "Aa",
+          "size": "32px",
+          "weight": 700
+        },
+        {
+          "label": "Heading — section titles",
+          "sample": "Aa",
+          "size": "21px",
+          "weight": 700
+        },
+        {
+          "label": "Body — copy, chat text",
+          "sample": "Aa",
+          "size": "16px",
+          "weight": 400
+        },
+        {
+          "label": "Label — tags, timestamps",
+          "sample": "Aa",
+          "size": "12px",
+          "weight": 600
+        }
       ],
-      "spacing": [8, 12, 16, 24, 32, 48],
+      "spacing": [
+        8,
+        12,
+        16,
+        24,
+        32,
+        48
+      ],
       "radius": [
-        { "name": "Button / chip", "value": "999px" },
-        { "name": "Card", "value": "20px" },
-        { "name": "Avatar", "value": "50%" }
+        {
+          "name": "Button / chip",
+          "value": "999px"
+        },
+        {
+          "name": "Card",
+          "value": "20px"
+        },
+        {
+          "name": "Avatar",
+          "value": "50%"
+        }
       ],
       "components": [
-        { "variant": "avatar-group", "name": "Circle members", "colors": ["#DAE8D5", "#F7DBCA", "#C9BCEB", "#494166"] },
-        { "variant": "button", "name": "Primary action", "label": "Get started", "bg": "#494166", "fg": "#fff", "radius": "999px" },
-        { "variant": "chip", "name": "Circle tag", "label": "Peer mentor", "bg": "#F7DBCA", "fg": "#494166", "radius": "999px" },
-        { "variant": "card", "name": "Match card", "label": "A quiet place for the small stuff", "sub": "Today · Guide plan", "top": "#DAE8D5", "bg": "#FCF9F5", "radius": "20px" }
+        {
+          "variant": "avatar-group",
+          "name": "Circle members",
+          "colors": [
+            "#DAE8D5",
+            "#F7DBCA",
+            "#C9BCEB",
+            "#494166"
+          ]
+        },
+        {
+          "variant": "button",
+          "name": "Primary action",
+          "label": "Get started",
+          "bg": "#494166",
+          "fg": "#fff",
+          "radius": "999px"
+        },
+        {
+          "variant": "chip",
+          "name": "Circle tag",
+          "label": "Peer mentor",
+          "bg": "#F7DBCA",
+          "fg": "#494166",
+          "radius": "999px"
+        },
+        {
+          "variant": "card",
+          "name": "Match card",
+          "label": "A quiet place for the small stuff",
+          "sub": "Today · Guide plan",
+          "top": "#DAE8D5",
+          "bg": "#FCF9F5",
+          "radius": "20px"
+        }
       ]
     },
     {
@@ -252,16 +354,35 @@
       ]
     },
     {
-      "type": "chapter",
-      "label": "Designing around the risk",
+      "type": "highlight-panel",
       "headline": "The riskiest part of Soothe isn't the tech. It's being mistaken for therapy.",
-      "body": "Three of our five interviewees rejected AI for mental health outright, the strongest pushback came from a psychology student, and that tracks with the wider data: Pew found 49% of 18-to-29-year-olds think chatbots do more harm than good for loneliness. So Guide never calls itself a therapist, \"Need help now\" sits on every single screen, and anything serious routes straight to campus counseling or 988. Moderators can see an account only when a safety flag trips, never by default, because anonymity only works if people trust it, and trust only works if someone's actually watching for the moment it matters. On the stack side, that meant a responsive web app from day one, matching that runs over structured survey answers instead of free text, and moderation as automated triage plus human review, not either one alone."
+      "intro": "Three of our five interviewees rejected AI for mental health outright, the strongest pushback came from a psychology student, and that tracks with the wider data: Pew found 49% of 18-to-29-year-olds think chatbots do more harm than good for loneliness. Here's what Guide is actually built around that distrust, not past it:",
+      "tint": "#F7DBCA",
+      "img": "images/soothe-s-privacy.jpg",
+      "imgAlt": "Soothe privacy settings: Guide toggle and anonymity controls",
+      "items": [
+        {
+          "title": "Opt-in, always",
+          "body": "The app works fully without Guide, and it can be turned off again any time."
+        },
+        {
+          "title": "Never a counselor",
+          "body": "No diagnosis, no medical or crisis advice, and it never reads your Worry jar."
+        },
+        {
+          "title": "A person, one tap away",
+          "body": "“Need help now” sits on every screen: 988, the Crisis Text Line, and campus counseling."
+        }
+      ],
+      "outro": "Moderators can see an account only when a safety flag trips, never by default, because anonymity only works if people trust it. On the stack side, that meant a responsive web app from day one, matching that runs over structured survey answers instead of free text, and moderation as automated triage plus human review, not either one alone."
     },
     {
       "type": "chapter",
       "label": "Why not just use what already exists",
       "headline": "Self-guided apps, one big peer forum, or a waitlist. We didn't think any of the three was the actual gap.",
-      "body": "Headspace, Calm, and Finch are self-guided, which is exactly why 41% of our survey falls back on them, they're low-effort, but they're also solo, and solo was the thing half our respondents said didn't work for them. TogetherAll runs real peer support, but it's one large undifferentiated community with no experience matching, so the 32% who couldn't find anyone relatable still can't find anyone relatable. Campus counseling is free and already paid for, and also waitlisted, which is the whole reason the other 41% never reach it in the first place. Soothe's pitch to the judges was narrow on purpose: we're the only one putting you with a person who has your specific experience, anonymously, from the first screen."
+      "body": "Headspace, Calm, and Finch are self-guided, which is exactly why 41% of our survey falls back on them, they're low-effort, but they're also solo, and solo was the thing half our respondents said didn't work for them. TogetherAll runs real peer support, but it's one large undifferentiated community with no experience matching, so the 32% who couldn't find anyone relatable still can't find anyone relatable. Campus counseling is free and already paid for, and also waitlisted, which is the whole reason the other 41% never reach it in the first place. Soothe's pitch to the judges was narrow on purpose: we're the only one putting you with a person who has your specific experience, anonymously, from the first screen.",
+      "variant": "divider",
+      "eyebrow": "Why not just use what already exists"
     },
     {
       "type": "compare-table",

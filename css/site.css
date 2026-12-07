@@ -933,6 +933,8 @@ body.ui-mode .h-badge{background:var(--mint)}
   display:flex;flex-direction:column;
   overflow-y:auto;
   overflow-x:hidden;
+  container-type:inline-size;
+  container-name:cslayer;
   opacity:0;
   pointer-events:none;
   box-shadow:0 50px 140px rgba(0,0,0,.4), 0 2px 0 rgba(255,255,255,.4) inset;
@@ -1623,6 +1625,7 @@ body.ui-mode .h-badge{background:var(--mint)}
 .cs-still-live{
   display:flex;flex-direction:column;align-items:center;
 }
+.cs-still-live.cs-fullbleed{padding-left:5%;padding-right:5%}
 .cs-still-live-label{
   font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
   color:var(--ink60);margin-bottom:20px;
@@ -1660,7 +1663,7 @@ body.ui-mode .h-badge{background:var(--mint)}
 /* Tablet: lighter aluminum-style bezel, no island — just a
    small front-camera dot centered in the top edge. */
 .cs-still-live-frame[data-device="tablet"]{
-  max-width:620px;height:min(720px,66vh);
+  max-width:900px;height:min(720px,66vh);
   background:#2b2b2e;border-radius:26px;padding:16px;
 }
 .cs-still-live-frame[data-device="tablet"]::before{
@@ -1672,7 +1675,7 @@ body.ui-mode .h-badge{background:var(--mint)}
    instead of a phone bezel, so it reads as a different device
    rather than a bigger phone. */
 .cs-still-live-frame[data-device="desktop"]{
-  max-width:1040px;height:min(680px,62vh);
+  max-width:1300px;height:min(680px,62vh);
   background:#e3e3e6;border-radius:12px;padding:34px 0 0;
   box-shadow:0 0 0 1px rgba(0,0,0,.08), 0 24px 56px rgba(0,0,0,.16);
 }
@@ -3999,30 +4002,116 @@ body.ui-mode .h-badge{background:var(--mint)}
 .cs-ft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 @media(max-width:760px){.cs-ft-grid{grid-template-columns:1fr}}
 .cs-ft-card{
-  padding:28px 24px;border-radius:18px;
-  background:var(--ink5,rgba(12,12,12,.025));
+  padding:30px 24px;border-radius:20px;
+  background:#fff;
   border:1px solid var(--ink10);
+  box-shadow:0 1px 0 var(--ink06);
+  position:relative;overflow:hidden;
+}
+.cs-ft-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:5px;
+  background:var(--ft-tint,var(--ink));
 }
 .cs-ft-icon{
   display:flex;align-items:center;justify-content:center;
-  width:44px;height:44px;border-radius:50%;margin-bottom:16px;
+  width:48px;height:48px;border-radius:50%;margin-bottom:18px;
+  background:var(--ft-tint,var(--ink)) !important;
+  box-shadow:0 8px 18px -6px var(--ft-tint,transparent);
 }
-.cs-ft-icon svg{width:21px;height:21px;color:var(--ink);opacity:.72}
-.cs-ft-title{font-family:var(--f-head);font-size:16px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.cs-ft-icon svg{width:22px;height:22px;color:#fff;opacity:1}
+.cs-ft-title{font-family:var(--f-head);font-size:17px;font-weight:700;color:var(--ink);margin-bottom:8px}
 .cs-ft-desc{font-size:13.5px;line-height:1.6;color:var(--ink60)}
 .cs-ft-outro{margin-top:28px;max-width:640px}
 
-/* ── Soothe-only backdrop — soft organic color blobs behind the
-   case study, echoing the project's own pitch-deck palette. Scoped
-   to this one project via the layer's data-current attribute, not
-   applied to any other case study. ── */
-.cs-layer[data-current="soothe"]{
-  background:
-    radial-gradient(480px 380px at 94% 4%, rgba(218,232,213,.55), transparent 60%),
-    radial-gradient(420px 340px at -6% 22%, rgba(247,219,202,.5), transparent 62%),
-    radial-gradient(520px 420px at 100% 55%, rgba(228,220,243,.45), transparent 60%),
-    var(--bg);
+/* ── Full-bleed utility — breaks a block out of .cs-content's
+   1040px measure to the edge of the .cs-layer modal itself, using
+   container-query width units so it works regardless of how deep
+   the max-width ancestor chain is. Falls back to a normal
+   (non-breakout) block in browsers without container-query units. ── */
+.cs-fullbleed{
+  width:100cqw;
+  margin-left:calc(50% - 50cqw);
+  margin-right:calc(50% - 50cqw);
+  box-sizing:border-box;
 }
+
+/* ── Chapter divider — a bold, saturated full-bleed band used to
+   break the rhythm of a long case study, the way a pitch deck
+   alternates light content slides with a dark section-title slide.
+   Reusable by any case study via s.variant==='divider' on a
+   chapter section. ── */
+.cs-chapter-divider{
+  padding:84px 7% 92px;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.cs-chapter-divider .cs-ch-eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  opacity:.65;margin-bottom:18px;display:block;
+}
+.cs-chapter-divider .cs-ch-h{
+  color:#fff;font-size:clamp(26px,3.4vw,40px);font-weight:600;
+  max-width:720px;position:relative;z-index:1;
+}
+.cs-chapter-divider .cs-p{color:rgba(255,255,255,.78);max-width:560px;position:relative;z-index:1}
+.cs-chapter-divider .cs-split{display:block}
+.cs-chapter-divider .cs-split-r{max-width:none;margin-top:18px}
+.cs-chapter-divider .cs-blob{
+  position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;
+}
+
+/* ── Soothe — color throughout, not just a top-of-page wash.
+   A repeating tile of the deck's own palette (plum/peach/sage/
+   lavender) so the color keeps appearing as the case study scrolls,
+   plus a bold plum divider band used twice to break the rhythm,
+   matching the pitch deck's own light/dark alternation. Scoped to
+   this one project via the layer's data-current attribute. ── */
+.cs-layer[data-current="soothe"]{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(620px 520px at 100% 0%, rgba(201,188,235,.68), transparent 58%),
+    radial-gradient(560px 480px at -12% 18%, rgba(247,219,202,.72), transparent 58%),
+    radial-gradient(600px 500px at 106% 42%, rgba(218,232,213,.7), transparent 56%),
+    radial-gradient(540px 460px at -10% 60%, rgba(201,188,235,.6), transparent 56%),
+    radial-gradient(600px 500px at 104% 82%, rgba(247,219,202,.65), transparent 56%);
+  background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,repeat-y;
+  background-size:100% 820px,100% 820px,100% 820px,100% 820px,100% 820px;
+  background-position:top,top,top,top,top;
+  background-attachment:local,local,local,local,local;
+}
+.cs-layer[data-current="soothe"] .cs-chapter-divider{
+  background:
+    radial-gradient(420px 320px at 8% -10%, rgba(255,255,255,.08), transparent 60%),
+    radial-gradient(520px 420px at 108% 112%, rgba(255,255,255,.06), transparent 60%),
+    linear-gradient(155deg,#4A3F68,#332A4D 65%,#2A2340);
+}
+.cs-layer[data-current="soothe"] .cs-chapter-divider .cs-blob.b1{
+  width:260px;height:260px;top:-90px;right:8%;background:#C9BCEB;
+}
+.cs-layer[data-current="soothe"] .cs-chapter-divider .cs-blob.b2{
+  width:220px;height:220px;bottom:-80px;left:4%;background:#F7DBCA;opacity:.35;
+}
+
+/* ── Highlight panel — a bold solid-color rounded card holding a
+   few labeled sub-points, next to a real phone screenshot. Reads
+   as a confident color block rather than a pastel wash — modeled
+   on a pitch-deck "how we handle X" slide. Reusable by any case
+   study via the tint/items/img fields. ── */
+.cs-hp-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:52px;align-items:center}
+@media(max-width:760px){.cs-hp-grid{grid-template-columns:1fr}}
+.cs-hp-head{max-width:620px;margin-bottom:16px}
+.cs-hp-intro{margin-bottom:24px;max-width:580px}
+.cs-hp-panel{
+  background:var(--hp-tint,#F7DBCA);
+  border-radius:28px;padding:32px 30px;
+  display:flex;flex-direction:column;gap:24px;
+}
+.cs-hp-item-h{font-family:var(--f-head);font-size:16.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.cs-hp-item-b{font-size:14px;line-height:1.65;color:rgba(12,12,12,.66)}
+.cs-hp-media{display:flex;justify-content:center}
+.cs-hp-media .iphone-shot-frame{width:240px}
+.cs-hp-outro{margin-top:30px;max-width:640px}
 
 /* ── PREMIER's real site sets headings and buttons in a bold,
    heavily-rounded display face (visible in the live screenshots) —

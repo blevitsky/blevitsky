@@ -95,6 +95,21 @@ function buildCS(id) {
         document.querySelectorAll('.cs-stat-n[data-target]').forEach(el => statObs.observe(el));
       }, 100);
     }
+    else if (s.type === 'chapter' && s.variant === 'divider') {
+      const paras = s.body.split(/\n\n+/).map(p => `<p class="cs-p">${p}</p>`).join('');
+      html += `
+        <div class="cs-block cs-fullbleed cs-chapter-divider">
+          <span class="cs-blob b1"></span><span class="cs-blob b2"></span>
+          ${s.eyebrow ? `<span class="cs-ch-eyebrow">${s.eyebrow}</span>` : ''}
+          <div class="cs-split">
+            <div class="cs-split-l"><h2 class="cs-ch-h">${s.headline}</h2></div>
+            <div class="cs-split-r">
+              ${paras}
+              ${s.cta ? `<a class="cs-inline-cta" href="${s.cta.url}">${s.cta.label}</a>` : ''}
+            </div>
+          </div>
+        </div>`;
+    }
     else if (s.type === 'chapter') {
       const paras = s.body.split(/\n\n+/).map(p => `<p class="cs-p">${p}</p>`).join('');
       html += `
@@ -108,6 +123,31 @@ function buildCS(id) {
           </div>
         </div>`;
     }
+    else if (s.type === 'highlight-panel') {
+      const items = (s.items || []).map(it => `
+        <div class="cs-hp-item">
+          <h4 class="cs-hp-item-h">${it.title}</h4>
+          <p class="cs-hp-item-b">${it.body}</p>
+        </div>`).join('');
+      html += `
+        <div class="cs-block cs-hp" style="--hp-tint:${s.tint || '#F7DBCA'}">
+          <div class="cs-hp-grid">
+            <div class="cs-hp-text">
+              <h2 class="cs-ch-h cs-hp-head">${s.headline}</h2>
+              ${s.intro ? `<p class="cs-p cs-hp-intro">${s.intro}</p>` : ''}
+              <div class="cs-hp-panel">${items}</div>
+            </div>
+            ${s.img ? `
+            <div class="cs-hp-media">
+              <div class="iphone-shot-frame">
+                <span class="iphone-shot-island"></span>
+                <div class="iphone-shot-screen"><img src="${s.img}" alt="${s.imgAlt || ''}"></div>
+              </div>
+            </div>` : ''}
+          </div>
+          ${s.outro ? `<p class="cs-p cs-hp-outro">${s.outro}</p>` : ''}
+        </div>`;
+    }
     else if (s.type === 'feature-trio') {
       const icons = {
         shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3Z"/></svg>`,
@@ -115,8 +155,8 @@ function buildCS(id) {
         guide: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`
       };
       const cards = (s.items || []).map((it, i) => `
-        <div class="cs-ft-card">
-          <span class="cs-ft-icon" style="background:${it.tint}">${icons[it.icon] || icons.shield}</span>
+        <div class="cs-ft-card" style="--ft-tint:${it.tint}">
+          <span class="cs-ft-icon">${icons[it.icon] || icons.shield}</span>
           <h3 class="cs-ft-title">${it.title}</h3>
           <p class="cs-ft-desc">${it.desc}</p>
         </div>`).join('');
@@ -209,7 +249,7 @@ function buildCS(id) {
     else if (s.type === 'still-live') {
       const frameId = `stillLive_${Math.random().toString(36).slice(2, 9)}`;
       html += `
-        <div class="cs-block cs-still-live">
+        <div class="cs-block cs-still-live cs-fullbleed">
           <div class="cs-still-live-label">Try it — this is the actual build</div>
           <div class="cs-still-live-devices" role="group" aria-label="Preview size">
             <button type="button" class="cs-device-btn active" data-device="phone" onclick="setStillDevice('${frameId}','phone',this)">Phone</button>
