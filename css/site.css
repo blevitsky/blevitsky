@@ -158,49 +158,53 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 @media(prefers-reduced-motion: reduce){.pc-premier-card:hover .pc-stamp{transform:rotate(-11deg)}}
 
 /* Doodle cast — a couple of hand-picked, slightly-too-real touches
-   living in the margins of the hero and the work grid. Not icons,
-   not stock art: Laila heckling from the corner, a sketch of the
-   dogs mentioned two lines up, and a sticker that doesn't explain
-   itself. Decorative only — aria-hidden, no layout dependency. */
-.hero-doodle{position:absolute;pointer-events:none;user-select:none;z-index:1}
+   living in the margins of the hero and the footer. Not icons, not
+   stock art: Laila heckling from the corner (the actual headline
+   doodle — sized to read as a dog, not a cropped sliver next to the
+   nav), a sketch of the dogs mentioned two lines up, and a sticker
+   that doesn't explain itself. Decorative only — aria-hidden, no
+   layout dependency. */
+.hero-doodle{position:absolute;pointer-events:none;user-select:none;z-index:2}
 
 .hero-doodle-laila{
-  top:calc(var(--nav-h) * -0.15);right:1%;
-  width:clamp(74px,9vw,118px);
-  transform-origin:70% 85%;
-  filter:drop-shadow(0 10px 18px rgba(12,12,12,.18));
+  top:calc(var(--nav-h) + 6px);right:-1%;
+  width:clamp(180px,20vw,300px);
+  transform-origin:65% 80%;
+  filter:drop-shadow(0 16px 26px rgba(12,12,12,.22));
   animation:lailaYell 3.2s ease-in-out infinite;
 }
 @keyframes lailaYell{
-  0%,100%{transform:rotate(-4deg)}
-  12%{transform:rotate(5deg) scale(1.04)}
-  24%{transform:rotate(-6deg)}
-  36%{transform:rotate(3deg) scale(1.03)}
-  48%,100%{transform:rotate(-4deg)}
+  0%,100%{transform:rotate(-3deg)}
+  12%{transform:rotate(4deg) scale(1.03)}
+  24%{transform:rotate(-5deg)}
+  36%{transform:rotate(2deg) scale(1.02)}
+  48%,100%{transform:rotate(-3deg)}
 }
 .hero-doodle-dog{
-  left:auto;right:6%;top:auto;bottom:-18px;
-  width:clamp(72px,8vw,108px);
+  left:auto;right:24%;top:auto;bottom:-14px;
+  width:clamp(64px,7vw,96px);
   transform:rotate(7deg);
   filter:drop-shadow(0 8px 14px rgba(12,12,12,.14)) opacity(.92);
 }
 @media(max-width:860px){
-  .hero-doodle-laila{width:64px;top:-6px;right:2%}
+  .hero-doodle-laila{width:120px;top:calc(var(--nav-h) + 2px);right:0}
   .hero-doodle-dog{display:none}
 }
 @media(prefers-reduced-motion: reduce){.hero-doodle-laila{animation:none}}
 
-.work-doodle-car{
-  position:absolute;top:-6px;left:3.5%;z-index:1;
-  width:clamp(52px,5.5vw,78px);
-  transform:rotate(-13deg);
+/* Car sticker — stuck on the dark footer card instead of crowding
+   the hero copy. */
+.footer-doodle-car{
+  position:absolute;top:22px;right:5%;z-index:1;
+  width:clamp(56px,6vw,84px);
+  transform:rotate(9deg);
   pointer-events:none;user-select:none;
-  filter:drop-shadow(0 8px 14px rgba(12,12,12,.22));
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.4));
   border-radius:10px;
   transition:transform .4s var(--ease);
 }
-.section:hover .work-doodle-car{transform:rotate(-7deg)}
-@media(max-width:640px){.work-doodle-car{display:none}}
+.footer:hover .footer-doodle-car{transform:rotate(3deg)}
+@media(max-width:640px){.footer-doodle-car{display:none}}
 
 /* Hamburger */
 .burger{
@@ -276,7 +280,7 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 }
 .hm-name strong{font-weight:600;font-style:normal;color:var(--coral-text)}
 .hm-tag{
-  margin-top:16px;
+  margin-top:16px;max-width:58ch;
   font-size:clamp(16px,1.8vw,20px);font-weight:500;
   color:var(--ink60);letter-spacing:-.01em;
 }
@@ -292,6 +296,12 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 }
 @media(max-width:600px){
   .hero.hero-min{padding:calc(var(--nav-h) + 28px) 5% 20px}
+}
+@media(max-width:860px){
+  /* Keep the hero copy clear of Laila's corner once she's pinned
+     up there at mobile sizes — without this the headline wraps
+     straight under her. */
+  .hero.hero-min{padding-right:calc(5% + 116px)}
 }
 
 .wm{
@@ -804,11 +814,13 @@ body.ui-mode .h-badge{background:var(--mint)}
    FOOTER
 ═══════════════════════════════════════ */
 .footer{
+  position:relative;
   padding:64px 5% 40px;
   display:flex;flex-direction:column;gap:36px;
   background:var(--ink);
   border-radius:28px 28px 0 0;
   margin-top:40px;
+  overflow:clip;
 }
 .f-top{
   display:flex;justify-content:space-between;align-items:flex-end;
