@@ -11,72 +11,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Caveat:wght@600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261216a">
+<link rel="stylesheet" href="css/site.css?v=20261216b">
 </head>
 <body>
 
 <!-- ──────── ENTRANCE ──────── -->
 <div id="introOverlay" role="button" tabindex="0" aria-label="Skip intro animation">
-  <div class="intro-glow intro-glow-a" aria-hidden="true"></div>
-  <div class="intro-glow intro-glow-b" aria-hidden="true"></div>
   <div class="intro-grid" aria-hidden="true"></div>
 
   <div class="intro-center">
-    <svg class="intro-scene" viewBox="0 0 300 260" aria-hidden="true">
-      <ellipse class="scene-shadow" cx="150" cy="212" rx="58" ry="7"></ellipse>
-
-      <!-- character body, drawn first so limbs and the laptop can sit
-           in front of it. Torso is kept narrow so the arms below have
-           room to clear its silhouette before angling in. -->
-      <rect class="scene-torso" x="124" y="106" width="52" height="86" rx="26"></rect>
-      <g class="scene-hair">
-        <circle cx="123" cy="70" r="12"></circle>
-        <circle cx="134" cy="51" r="13"></circle>
-        <circle cx="150" cy="43" r="14"></circle>
-        <circle cx="166" cy="51" r="13"></circle>
-        <circle cx="177" cy="70" r="12"></circle>
-      </g>
-      <circle class="scene-head" cx="150" cy="82" r="28"></circle>
-
-      <!-- typing pose: forearms start clear of the torso's shoulders
-           and angle in toward the keyboard -->
-      <g class="char-arms-a">
-        <rect class="arm l" x="106" y="120" width="14" height="56" rx="7" transform="rotate(26 113 120)"></rect>
-        <rect class="arm r" x="180" y="120" width="14" height="56" rx="7" transform="rotate(-26 187 120)"></rect>
-      </g>
-      <g class="char-face-a">
-        <circle cx="139" cy="88" r="3.2"></circle>
-        <circle cx="161" cy="88" r="3.2"></circle>
-      </g>
-
-      <!-- wave pose: one arm resting at the side, one raised and
-           swinging from the shoulder -->
-      <g class="char-arms-b">
-        <rect class="arm l" x="110" y="142" width="16" height="44" rx="8"></rect>
-        <g class="wave-arm">
-          <rect x="183" y="66" width="14" height="54" rx="7"></rect>
-          <circle cx="190" cy="62" r="9"></circle>
-        </g>
-      </g>
-      <g class="char-face-b">
-        <circle cx="139" cy="76" r="3.4"></circle>
-        <circle cx="161" cy="76" r="3.4"></circle>
-        <path class="scene-smile" d="M138 90q12 10 24 0"></path>
-      </g>
-
-      <!-- laptop sits in front of the lower torso/forearms, like a
-           desk edge closest to the viewer -->
-      <rect class="scene-laptop-base" x="112" y="186" width="76" height="10" rx="3"></rect>
-      <rect class="scene-laptop-screen" x="120" y="142" width="60" height="46" rx="5"></rect>
-      <rect class="scene-laptop-glow" x="125" y="147" width="50" height="36" rx="2"></rect>
-    </svg>
-    <p class="intro-caption" aria-hidden="true">
-      <span class="cap cap-a">building something…</span>
-      <span class="cap cap-b">oh — hey! come on in.</span>
-    </p>
+    <p class="intro-mark" aria-hidden="true">Ben <strong>Levitsky</strong></p>
+    <div class="intro-loader" aria-hidden="true"><span class="intro-loader-bar"></span></div>
   </div>
 
-  <div class="intro-edge" aria-hidden="true"></div>
   <span class="intro-skip">Click to skip</span>
 </div>
 <script>
@@ -379,14 +326,13 @@ window.IMG_BASE = 'images/';
       return;
     }
 
-    // A curtain-rise: the whole overlay lifts away on its own dark
-    // field, a bright coral→lime edge riding the trailing boundary,
-    // while the hero content quietly comes into focus underneath —
-    // the handoff feels considered, not loud.
+    // A quiet dissolve: the loading mark fades, scales up slightly
+    // and softens out of focus while the hero content comes into
+    // focus underneath — the handoff feels calm, not loud.
     overlay.classList.add('leaving');
     const hero = document.querySelector('.hero');
     if (hero) hero.classList.add('hero-pop');
-    setTimeout(() => overlay.remove(), 650);
+    setTimeout(() => overlay.remove(), 500);
   }
 
   overlay.addEventListener('click', finish);
@@ -394,7 +340,7 @@ window.IMG_BASE = 'images/';
     if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') finish();
   });
 
-  setTimeout(finish, reduce ? 0 : 3100);
+  setTimeout(finish, reduce ? 0 : 1900);
 })();
 </script>
 

@@ -4357,158 +4357,79 @@ body.ui-mode .h-badge{background:var(--mint)}
 
 /* ══════════════════════════════════════
    ENTRANCE ANIMATION
-   A two-beat poster wipe — "design." then "code." — pulled straight
-   from the hero's own tagline, in the site's own ink/coral palette.
-   No icons, no code aesthetic: just bold type and a hard diagonal cut.
-   Plays once per session, skippable.
+   A quiet, light loading screen: the hero's own name in its own
+   type treatment, with a thin progress line, on the site's actual
+   background. No character, no color-flash, just a brief confident
+   hold before the real page settles in. Plays once per session,
+   skippable.
 ══════════════════════════════════════ */
 #introOverlay{
   position:fixed;inset:0;z-index:900;
-  background:var(--ink);
+  background:var(--bg);
   overflow:hidden;
   display:flex;align-items:center;justify-content:center;
   cursor:pointer;
 }
-/* Curtain-rise exit: the whole overlay lifts off screen rather than
-   fading, with a bright coral→lime edge (.intro-edge) riding its
-   trailing boundary — a confident reveal, not a dissolve. */
-#introOverlay.leaving{animation:introLeave 650ms var(--ease) forwards;pointer-events:none}
-@keyframes introLeave{to{transform:translateY(-100%)}}
+/* Soft dissolve exit — a quiet fade/scale/blur rather than a loud
+   reveal, to match a lighter, calmer loading screen. */
+#introOverlay.leaving{animation:introLeave 500ms var(--ease) forwards;pointer-events:none}
+@keyframes introLeave{to{opacity:0;transform:scale(1.025);filter:blur(10px)}}
 
-/* Soft glow field behind everything, for depth/energy */
-.intro-glow{
-  position:absolute;border-radius:50%;filter:blur(80px);
-  opacity:0;animation:introGlowIn 1.2s var(--ease) forwards;
-}
-.intro-glow-a{
-  width:420px;height:420px;background:rgba(15,163,127,.35);
-  top:50%;left:50%;transform:translate(-62%,-56%);
-  animation-delay:80ms;
-}
-.intro-glow-b{
-  width:360px;height:360px;background:rgba(223,255,36,.26);
-  top:50%;left:50%;transform:translate(56%,50%);
-  animation-delay:220ms;
-}
-@keyframes introGlowIn{to{opacity:1}}
-
-/* Faint technical grid, masked to a soft vignette so it reads as
-   texture behind the terminal block rather than a busy pattern. */
+/* Faint technical grid, masked to a soft vignette — barely-there
+   texture rather than a busy pattern. */
 .intro-grid{
-  position:absolute;inset:0;z-index:0;opacity:.6;
+  position:absolute;inset:0;z-index:0;opacity:.5;
   background-image:
-    linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+    linear-gradient(rgba(12,12,12,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(12,12,12,.05) 1px,transparent 1px);
   background-size:44px 44px;
   -webkit-mask-image:radial-gradient(circle at 50% 50%,rgba(0,0,0,.9),transparent 70%);
   mask-image:radial-gradient(circle at 50% 50%,rgba(0,0,0,.9),transparent 70%);
 }
 
-/* ── Cartoon boot scene: a small flat-mascot version of Ben sits
-   down and types for a beat, then turns to face the visitor and
-   waves — the "loading" moment is a greeting, not a progress bar.
-   Built as one static silhouette (head/hair/torso never move) with
-   two interchangeable layers — arms and face — that cross-fade
-   between a "focused/typing" pose and a "turned/waving" pose, so
-   the only things that actually animate are a handful of small
-   shapes. ── */
+/* ── Quiet, polished loading mark — the hero's own name, in its own
+   type treatment, with a thin progress line beneath. No character,
+   no story beat: a confident, minimal hold before the real page
+   settles in underneath. ── */
 .intro-center{
   position:relative;z-index:2;
   display:flex;flex-direction:column;align-items:center;
-  width:min(86vw,360px);
   opacity:0;animation:sceneIn 550ms var(--ease) forwards;
 }
 @keyframes sceneIn{
-  0%{opacity:0;transform:translateY(10px) scale(.94)}
+  0%{opacity:0;transform:translateY(8px) scale(.98)}
   100%{opacity:1;transform:translateY(0) scale(1)}
 }
-.intro-scene{width:clamp(180px,34vw,240px);overflow:visible}
-.scene-shadow{fill:rgba(0,0,0,.32)}
-.scene-laptop-base{fill:rgba(255,255,255,.9)}
-.scene-laptop-screen{fill:none;stroke:rgba(255,255,255,.9);stroke-width:3}
-.scene-laptop-glow{fill:var(--coral);opacity:.55}
-.scene-torso{fill:var(--coral)}
-.scene-head{fill:var(--coral)}
-.scene-hair circle{fill:var(--coral-text)}
-.char-face-a circle,.char-face-b circle{fill:var(--ink)}
-.scene-smile{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
-/* A darker shade than the torso so limbs read as separate shapes
-   even where they overlap it, instead of disappearing into it. */
-.char-arms-a .arm,.char-arms-b .arm,.wave-arm rect{fill:var(--coral-text)}
-.wave-arm circle{fill:var(--coral-text)}
-
-/* Typing pose — visible first, a light bob on each forearm reads
-   as hands moving on a keyboard. */
-.char-arms-a,.char-face-a{opacity:1;animation:poseAOut 240ms ease forwards;animation-delay:1500ms}
-.char-arms-a .arm{animation:typeBob 260ms ease-in-out infinite alternate}
-.char-arms-a .arm.r{animation-delay:130ms}
-@keyframes typeBob{0%{transform:translateY(0)}100%{transform:translateY(2.5px)}}
-@keyframes poseAOut{to{opacity:0}}
-
-/* Turned-and-waving pose — fades in right after, raised arm
-   oscillates like an actual wave. */
-.char-arms-b,.char-face-b{opacity:0;animation:poseBIn 240ms ease forwards;animation-delay:1560ms}
-@keyframes poseBIn{to{opacity:1}}
-.wave-arm{
-  transform-origin:190px 120px;
-  animation:waveMotion 480ms ease-in-out infinite;animation-delay:1650ms;
+.intro-mark{
+  font-family:var(--f-serif);font-weight:400;font-style:italic;
+  font-size:clamp(26px,4.2vw,40px);letter-spacing:-.01em;
+  color:var(--ink);white-space:nowrap;
 }
-@keyframes waveMotion{
-  0%,100%{transform:rotate(15deg)}
-  28%{transform:rotate(32deg)}
-  72%{transform:rotate(5deg)}
+.intro-mark strong{font-weight:600;font-style:normal;color:var(--coral-text)}
+.intro-loader{
+  position:relative;margin-top:22px;width:min(44vw,160px);height:2px;
+  background:rgba(12,12,12,.1);border-radius:2px;overflow:hidden;
 }
-
-/* ── Caption — swaps lines in step with the pose, same timing
-   rhythm the old terminal readout used. ── */
-.intro-caption{
-  position:relative;margin-top:22px;width:100%;height:1.4em;
-  font-family:var(--f-head);font-size:clamp(14px,3.4vw,16px);font-weight:600;
-  color:rgba(255,255,255,.82);text-align:center;white-space:nowrap;
+.intro-loader-bar{
+  position:absolute;top:0;left:0;bottom:0;width:0%;
+  background:var(--coral);border-radius:2px;
+  animation:introLoad 1400ms cubic-bezier(.4,0,.2,1) forwards;
+  animation-delay:150ms;
 }
-.intro-caption .cap{
-  position:absolute;left:0;right:0;top:0;
-  opacity:0;transition:none;
-}
-.cap-a{animation:capAInOut 1500ms ease forwards}
-.cap-b{animation:capBIn 400ms ease forwards;animation-delay:1600ms}
-@keyframes capAInOut{
-  0%{opacity:0;transform:translateY(6px)}
-  18%{opacity:1;transform:translateY(0)}
-  86%{opacity:1}
-  100%{opacity:0}
-}
-@keyframes capBIn{
-  0%{opacity:0;transform:translateY(6px)}
-  100%{opacity:1;transform:translateY(0)}
-}
-@media(prefers-reduced-motion: reduce){
-  .intro-center,.char-arms-a,.char-face-a,.char-arms-b,.char-face-b,.cap-a,.cap-b{animation:none}
-  .char-arms-a,.char-face-a{opacity:0}
-  .char-arms-b,.char-face-b,.cap-b{opacity:1}
-  .cap-a{opacity:0}
-}
-
-/* Bright trailing edge that rides the bottom boundary of the curtain
-   as it lifts away (it moves with the overlay since transforms
-   apply to the whole subtree). */
-.intro-edge{
-  position:absolute;left:0;right:0;bottom:0;height:5px;z-index:3;
-  background:linear-gradient(90deg,var(--coral),var(--lime));
-  opacity:0;
-}
-.leaving .intro-edge{opacity:1}
+@keyframes introLoad{to{width:100%}}
 
 @media(prefers-reduced-motion: reduce){
   #introOverlay{display:none}
+  .intro-center{animation:none;opacity:1}
+  .intro-loader-bar{animation:none;width:100%}
 }
 .intro-skip{
   position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
   font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
-  color:rgba(255,255,255,.4);opacity:0;z-index:3;
-  animation:introSkipIn .4s var(--ease) forwards;animation-delay:900ms;
+  color:var(--ink);opacity:0;z-index:3;
+  animation:introSkipIn .4s var(--ease) forwards;animation-delay:500ms;
 }
-@keyframes introSkipIn{to{opacity:1}}
+@keyframes introSkipIn{to{opacity:.32}}
 
 /* ── Handoff into the actual site ──
    No color flash. The overlay dissolves with a light blur, and the
