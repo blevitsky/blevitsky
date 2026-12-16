@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Caveat:wght@600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261216b">
+<link rel="stylesheet" href="css/site.css?v=20261216c">
 </head>
 <body>
 
@@ -20,7 +20,7 @@
   <div class="intro-grid" aria-hidden="true"></div>
 
   <div class="intro-center">
-    <p class="intro-mark" aria-hidden="true">Ben <strong>Levitsky</strong></p>
+    <p class="intro-mark" aria-hidden="true"><strong>Ben Levitsky</strong></p>
     <div class="intro-loader" aria-hidden="true"><span class="intro-loader-bar"></span></div>
   </div>
 
@@ -326,13 +326,33 @@ window.IMG_BASE = 'images/';
       return;
     }
 
-    // A quiet dissolve: the loading mark fades, scales up slightly
-    // and softens out of focus while the hero content comes into
-    // focus underneath — the handoff feels calm, not loud.
+    // The segue: the loading mark is the same words, in the same
+    // typeface, as the bold name in the hero's own opening line —
+    // so instead of just fading out, it travels and settles into
+    // that exact spot (measured live, so it holds up at any
+    // viewport size) while the backdrop clears and the real
+    // sentence quietly resolves in behind it. One continuous move,
+    // not a hide-then-show.
+    const mark = overlay.querySelector('.intro-mark strong');
+    const heroMark = document.querySelector('.hero .hm-name strong');
+    if (mark && heroMark) {
+      const a = mark.getBoundingClientRect();
+      const b = heroMark.getBoundingClientRect();
+      const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+      const dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+      const scale = b.height / a.height;
+      mark.style.transformOrigin = 'center center';
+      mark.style.transition = 'transform 620ms cubic-bezier(.4,0,.2,1), opacity 260ms ease 380ms';
+      requestAnimationFrame(() => {
+        mark.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+        mark.style.opacity = '0';
+      });
+    }
+
     overlay.classList.add('leaving');
     const hero = document.querySelector('.hero');
     if (hero) hero.classList.add('hero-pop');
-    setTimeout(() => overlay.remove(), 500);
+    setTimeout(() => overlay.remove(), 650);
   }
 
   overlay.addEventListener('click', finish);

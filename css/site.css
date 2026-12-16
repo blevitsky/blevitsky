@@ -4365,15 +4365,18 @@ body.ui-mode .h-badge{background:var(--mint)}
 ══════════════════════════════════════ */
 #introOverlay{
   position:fixed;inset:0;z-index:900;
-  background:var(--bg);
+  background-color:var(--bg);
+  transition:background-color 560ms var(--ease);
   overflow:hidden;
   display:flex;align-items:center;justify-content:center;
   cursor:pointer;
 }
-/* Soft dissolve exit — a quiet fade/scale/blur rather than a loud
-   reveal, to match a lighter, calmer loading screen. */
-#introOverlay.leaving{animation:introLeave 500ms var(--ease) forwards;pointer-events:none}
-@keyframes introLeave{to{opacity:0;transform:scale(1.025);filter:blur(10px)}}
+/* The backdrop simply clears — no blur, no scale — because the
+   traveling name (handled in JS, below) is what carries the exit.
+   Everything else just gets out of its way. */
+#introOverlay.leaving{background-color:rgba(240,240,238,0);pointer-events:none}
+.intro-grid,.intro-loader,.intro-skip{transition:opacity 360ms ease}
+.leaving .intro-grid,.leaving .intro-loader{opacity:0}
 
 /* Faint technical grid, masked to a soft vignette — barely-there
    texture rather than a busy pattern. */
@@ -4387,10 +4390,12 @@ body.ui-mode .h-badge{background:var(--mint)}
   mask-image:radial-gradient(circle at 50% 50%,rgba(0,0,0,.9),transparent 70%);
 }
 
-/* ── Quiet, polished loading mark — the hero's own name, in its own
-   type treatment, with a thin progress line beneath. No character,
-   no story beat: a confident, minimal hold before the real page
-   settles in underneath. ── */
+/* ── Quiet, polished loading mark. Deliberately the same words, same
+   typeface, as the bold name inside the hero's own opening line —
+   so on handoff (see the inline script) it isn't just hidden, it
+   travels to and settles into that exact spot, shrinking down from
+   this large confident mark to its true inline size. The hold here
+   is a held breath, not a performance. ── */
 .intro-center{
   position:relative;z-index:2;
   display:flex;flex-direction:column;align-items:center;
@@ -4400,14 +4405,15 @@ body.ui-mode .h-badge{background:var(--mint)}
   0%{opacity:0;transform:translateY(8px) scale(.98)}
   100%{opacity:1;transform:translateY(0) scale(1)}
 }
-.intro-mark{
-  font-family:var(--f-serif);font-weight:400;font-style:italic;
-  font-size:clamp(26px,4.2vw,40px);letter-spacing:-.01em;
-  color:var(--ink);white-space:nowrap;
+.intro-mark{line-height:1.1}
+.intro-mark strong{
+  display:inline-block;
+  font-family:var(--f-serif);font-weight:600;font-style:normal;
+  font-size:clamp(28px,4.4vw,42px);letter-spacing:-.01em;
+  color:var(--coral-text);white-space:nowrap;
 }
-.intro-mark strong{font-weight:600;font-style:normal;color:var(--coral-text)}
 .intro-loader{
-  position:relative;margin-top:22px;width:min(44vw,160px);height:2px;
+  position:relative;margin-top:26px;width:min(44vw,160px);height:2px;
   background:rgba(12,12,12,.1);border-radius:2px;overflow:hidden;
 }
 .intro-loader-bar{
@@ -4430,6 +4436,7 @@ body.ui-mode .h-badge{background:var(--mint)}
   animation:introSkipIn .4s var(--ease) forwards;animation-delay:500ms;
 }
 @keyframes introSkipIn{to{opacity:.32}}
+.leaving .intro-skip{animation:none;opacity:0}
 
 /* ── Handoff into the actual site ──
    No color flash. The overlay dissolves with a light blur, and the
