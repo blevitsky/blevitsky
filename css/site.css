@@ -1968,7 +1968,7 @@ body.ui-mode .h-badge{background:var(--mint)}
   .prod-hero{grid-column:span 2}
   .masonry{columns:2}
   .section{padding:40px 0}
-  .gd{margin:0 16px;padding:64px 32px}
+  .gd{margin:40px 16px;padding:64px 32px}
   .contact{margin:0 16px 76px;padding:64px 36px}
   .footer{padding:36px 28px}
 }
@@ -1987,7 +1987,7 @@ body.ui-mode .h-badge{background:var(--mint)}
   .toggle{width:clamp(36px,10vw,52px);height:clamp(18px,5vw,26px)}
 
   .masonry{columns:1}
-  .gd{border-radius:24px;margin:0 12px;padding:48px 24px}
+  .gd{border-radius:24px;margin:32px 12px;padding:48px 24px}
   .prod-grid{grid-template-columns:1fr}
   .prod-hero{grid-column:span 1}
   .prod-hero img{height:260px}
