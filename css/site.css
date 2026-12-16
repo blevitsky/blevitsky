@@ -4404,57 +4404,89 @@ body.ui-mode .h-badge{background:var(--mint)}
   mask-image:radial-gradient(circle at 50% 50%,rgba(0,0,0,.9),transparent 70%);
 }
 
-/* ── Terminal block: a short "boot log" typed out in monospace,
-   then a progress bar that ticks to 100% — a technical, confident
-   beat in place of a logo-reveal, and distinct from the rest of the
-   site's Inter type so it reads as a one-time system moment. ── */
-.intro-center{position:relative;z-index:2;width:min(86vw,360px)}
-.intro-term{
-  font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
-  font-size:clamp(13px,3.6vw,16px);
-  color:var(--white);
+/* ── Cartoon boot scene: a small flat-mascot version of Ben sits
+   down and types for a beat, then turns to face the visitor and
+   waves — the "loading" moment is a greeting, not a progress bar.
+   Built as one static silhouette (head/hair/torso never move) with
+   two interchangeable layers — arms and face — that cross-fade
+   between a "focused/typing" pose and a "turned/waving" pose, so
+   the only things that actually animate are a handful of small
+   shapes. ── */
+.intro-center{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;
+  width:min(86vw,360px);
+  opacity:0;animation:sceneIn 550ms var(--ease) forwards;
 }
-.intro-term-row{display:flex;align-items:baseline;gap:9px;line-height:1.7}
-.intro-caret{color:var(--lime);opacity:0;animation:introFadeUp 300ms var(--ease) forwards}
-.intro-term-row:nth-of-type(1) .intro-caret{animation-delay:0ms}
-.intro-term-row:nth-of-type(2) .intro-caret{animation-delay:780ms}
-.intro-term-text{
-  display:inline-block;overflow:hidden;white-space:nowrap;
-  vertical-align:bottom;width:0;color:rgba(255,255,255,.92);
+@keyframes sceneIn{
+  0%{opacity:0;transform:translateY(10px) scale(.94)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
 }
-.it-1{animation:introType1 650ms steps(21,end) forwards;animation-delay:120ms}
-.it-2{animation:introType2 560ms steps(20,end) forwards;animation-delay:900ms}
-@keyframes introType1{from{width:0}to{width:21ch}}
-@keyframes introType2{from{width:0}to{width:20ch}}
-.intro-cursor-blink{
-  display:inline-block;width:8px;height:1em;margin-left:3px;
-  vertical-align:text-bottom;background:var(--lime);opacity:0;
-  animation:introCaretBlink 900ms step-end 1480ms infinite;
-}
-@keyframes introCaretBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.intro-scene{width:clamp(180px,34vw,240px);overflow:visible}
+.scene-shadow{fill:rgba(0,0,0,.32)}
+.scene-laptop-base{fill:rgba(255,255,255,.9)}
+.scene-laptop-screen{fill:none;stroke:rgba(255,255,255,.9);stroke-width:3}
+.scene-laptop-glow{fill:var(--coral);opacity:.55}
+.scene-torso{fill:var(--coral)}
+.scene-head{fill:var(--coral)}
+.scene-hair{fill:var(--ink);opacity:.82}
+.char-face-a circle,.char-face-b circle{fill:var(--ink)}
+.scene-smile{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+/* A darker shade than the torso so limbs read as separate shapes
+   even where they overlap it, instead of disappearing into it. */
+.char-arms-a .arm,.char-arms-b .arm,.wave-arm rect{fill:var(--coral-text)}
+.wave-arm circle{fill:var(--coral-text)}
 
-.intro-progress{
-  display:flex;align-items:center;gap:12px;margin-top:26px;
-  opacity:0;animation:introFadeUp 500ms var(--ease) forwards;animation-delay:1500ms;
+/* Typing pose — visible first, a light bob on each forearm reads
+   as hands moving on a keyboard. */
+.char-arms-a,.char-face-a{opacity:1;animation:poseAOut 240ms ease forwards;animation-delay:1500ms}
+.char-arms-a .arm{animation:typeBob 260ms ease-in-out infinite alternate}
+.char-arms-a .arm.r{animation-delay:130ms}
+@keyframes typeBob{0%{transform:translateY(0)}100%{transform:translateY(2.5px)}}
+@keyframes poseAOut{to{opacity:0}}
+
+/* Turned-and-waving pose — fades in right after, raised arm
+   oscillates like an actual wave. */
+.char-arms-b,.char-face-b{opacity:0;animation:poseBIn 240ms ease forwards;animation-delay:1560ms}
+@keyframes poseBIn{to{opacity:1}}
+.wave-arm{
+  transform-origin:186.5px 120px;
+  animation:waveMotion 480ms ease-in-out infinite;animation-delay:1650ms;
 }
-.intro-progress-track{
-  flex:1;height:3px;border-radius:2px;overflow:hidden;
-  background:rgba(255,255,255,.14);
+@keyframes waveMotion{
+  0%,100%{transform:rotate(0deg)}
+  28%{transform:rotate(-20deg)}
+  72%{transform:rotate(14deg)}
 }
-.intro-progress-fill{
-  height:100%;width:0%;border-radius:2px;
-  background:linear-gradient(90deg,var(--coral),var(--lime));
-  animation:introFill2 1200ms var(--ease) forwards;animation-delay:1550ms;
+
+/* ── Caption — swaps lines in step with the pose, same timing
+   rhythm the old terminal readout used. ── */
+.intro-caption{
+  position:relative;margin-top:22px;width:100%;height:1.4em;
+  font-family:var(--f-head);font-size:clamp(14px,3.4vw,16px);font-weight:600;
+  color:rgba(255,255,255,.82);text-align:center;white-space:nowrap;
 }
-@keyframes introFill2{to{width:100%}}
-.intro-progress-pct{
-  font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
-  font-size:11px;font-weight:600;letter-spacing:.02em;
-  color:rgba(255,255,255,.55);min-width:34px;text-align:right;
+.intro-caption .cap{
+  position:absolute;left:0;right:0;top:0;
+  opacity:0;transition:none;
 }
-@keyframes introFadeUp{
+.cap-a{animation:capAInOut 1500ms ease forwards}
+.cap-b{animation:capBIn 400ms ease forwards;animation-delay:1600ms}
+@keyframes capAInOut{
+  0%{opacity:0;transform:translateY(6px)}
+  18%{opacity:1;transform:translateY(0)}
+  86%{opacity:1}
+  100%{opacity:0}
+}
+@keyframes capBIn{
   0%{opacity:0;transform:translateY(6px)}
   100%{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion: reduce){
+  .intro-center,.char-arms-a,.char-face-a,.char-arms-b,.char-face-b,.cap-a,.cap-b{animation:none}
+  .char-arms-a,.char-face-a{opacity:0}
+  .char-arms-b,.char-face-b,.cap-b{opacity:1}
+  .cap-a{opacity:0}
 }
 
 /* Bright trailing edge that rides the bottom boundary of the curtain
