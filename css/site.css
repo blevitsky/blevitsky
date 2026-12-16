@@ -4537,38 +4537,42 @@ html.intro-pending .hero .hm-cred{
 .contact-side{
   flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:20px;
 }
-.contact-status-ring{
-  position:relative;width:190px;height:190px;border-radius:50%;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-  border:1px solid var(--ink10);
-  background:radial-gradient(circle, color-mix(in srgb, var(--coral) 7%, transparent) 0%, transparent 72%);
+/* Same doodle-and-speech-bubble language as the hero dogs, repurposed
+   here as the "open to work" signal — a little personality instead of
+   a sterile status ring. */
+.contact-status-doodle{
+  position:relative;width:190px;display:flex;justify-content:center;
 }
-.contact-status-ring::before{
-  content:'';position:absolute;inset:16px;border-radius:50%;
-  border:1px dashed var(--ink10);
+.contact-status-dog{
+  width:148px;filter:drop-shadow(0 14px 22px rgba(12,12,12,.16));
+  transform:rotate(-4deg);transition:transform .4s var(--ease);
 }
-.contact-status-dot{
-  position:absolute;top:30px;left:50%;transform:translateX(-50%);
-  width:8px;height:8px;border-radius:50%;background:var(--coral);
-  box-shadow:0 0 0 5px color-mix(in srgb, var(--coral) 16%, transparent);
-  animation:contactPulse 2.4s ease-in-out infinite;
+.contact-status-doodle:hover .contact-status-dog{transform:rotate(-1deg)}
+.contact-status-bubble{
+  position:absolute;top:-6px;right:4px;
+  max-width:112px;background:#fff;border:2.5px solid var(--ink);
+  border-radius:20px 20px 4px 20px;padding:8px 13px 10px;
+  font-family:'Caveat',cursive;font-weight:700;font-size:19px;line-height:1.1;
+  color:var(--ink);text-align:center;box-shadow:0 10px 20px rgba(12,12,12,.14);
+  transform:rotate(4deg);transition:transform .4s var(--ease);
 }
-@keyframes contactPulse{
-  0%,100%{box-shadow:0 0 0 5px color-mix(in srgb, var(--coral) 16%, transparent)}
-  50%{box-shadow:0 0 0 9px color-mix(in srgb, var(--coral) 8%, transparent)}
+.contact-status-doodle:hover .contact-status-bubble{transform:rotate(2deg)}
+.contact-status-bubble::before,.contact-status-bubble::after{
+  content:'';position:absolute;width:0;height:0;border-style:solid;
 }
-.contact-status-label{
-  font-family:var(--f-head);font-weight:700;font-size:15px;letter-spacing:-.01em;
-  line-height:1.3;text-align:center;color:var(--ink);
+.contact-status-bubble::before{
+  left:18px;bottom:-13px;border-width:15px 9px 0 0;
+  border-color:var(--ink) transparent transparent transparent;
+}
+.contact-status-bubble::after{
+  left:20.5px;bottom:-9.5px;border-width:11.5px 7px 0 0;
+  border-color:#fff transparent transparent transparent;
 }
 .contact-side-note{
   font-size:12.5px;line-height:1.7;color:var(--ink60);text-align:center;
 }
 @media(max-width:980px){
   .contact-side{display:none}
-}
-@media(prefers-reduced-motion: reduce){
-  .contact-status-dot{animation:none}
 }
 
 /* ═══════════════════════════════════════
