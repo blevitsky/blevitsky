@@ -68,8 +68,8 @@ function buildCS(id) {
     </div>
     ${p.coverImages ? `
       <div class="cs-hero cs-hero-row">
-        ${p.coverImages.map(im => `<div class="cs-hero-row-item"><img src="${im.src}" alt="${im.alt || p.title}"></div>`).join('')}
-      </div>` : (p.cover ? `<div class="cs-hero"><img class="cs-hero-img" src="${p.cover}" alt="${p.title}"></div>` : '')}
+        ${p.coverImages.map(im => `<div class="cs-hero-row-item" onclick="openImg(this)" data-desc="${im.alt || p.title}" style="cursor:zoom-in"><img src="${im.src}" alt="${im.alt || p.title}"></div>`).join('')}
+      </div>` : (p.cover ? `<div class="cs-hero" onclick="openImg(this)" data-desc="${p.title}" style="cursor:zoom-in"><img class="cs-hero-img" src="${p.cover}" alt="${p.title}"></div>` : '')}
     <div class="cs-content">`;
 
   p.sections.forEach(s => {
