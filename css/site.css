@@ -4429,7 +4429,7 @@ body.ui-mode .h-badge{background:var(--mint)}
 .scene-laptop-glow{fill:var(--coral);opacity:.55}
 .scene-torso{fill:var(--coral)}
 .scene-head{fill:var(--coral)}
-.scene-hair{fill:var(--ink);opacity:.82}
+.scene-hair circle{fill:var(--coral-text)}
 .char-face-a circle,.char-face-b circle{fill:var(--ink)}
 .scene-smile{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
 /* A darker shade than the torso so limbs read as separate shapes
@@ -4450,13 +4450,13 @@ body.ui-mode .h-badge{background:var(--mint)}
 .char-arms-b,.char-face-b{opacity:0;animation:poseBIn 240ms ease forwards;animation-delay:1560ms}
 @keyframes poseBIn{to{opacity:1}}
 .wave-arm{
-  transform-origin:186.5px 120px;
+  transform-origin:190px 120px;
   animation:waveMotion 480ms ease-in-out infinite;animation-delay:1650ms;
 }
 @keyframes waveMotion{
-  0%,100%{transform:rotate(0deg)}
-  28%{transform:rotate(-20deg)}
-  72%{transform:rotate(14deg)}
+  0%,100%{transform:rotate(15deg)}
+  28%{transform:rotate(32deg)}
+  72%{transform:rotate(5deg)}
 }
 
 /* ── Caption — swaps lines in step with the pose, same timing

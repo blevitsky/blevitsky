@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Caveat:wght@600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261207an">
+<link rel="stylesheet" href="css/site.css?v=20261216a">
 </head>
 <body>
 
@@ -29,7 +29,13 @@
            in front of it. Torso is kept narrow so the arms below have
            room to clear its silhouette before angling in. -->
       <rect class="scene-torso" x="124" y="106" width="52" height="86" rx="26"></rect>
-      <path class="scene-hair" d="M123 84a27 27 0 0 1 54 0v-14a27 20 0 0 0-54 0z"></path>
+      <g class="scene-hair">
+        <circle cx="123" cy="70" r="12"></circle>
+        <circle cx="134" cy="51" r="13"></circle>
+        <circle cx="150" cy="43" r="14"></circle>
+        <circle cx="166" cy="51" r="13"></circle>
+        <circle cx="177" cy="70" r="12"></circle>
+      </g>
       <circle class="scene-head" cx="150" cy="82" r="28"></circle>
 
       <!-- typing pose: forearms start clear of the torso's shoulders
@@ -48,8 +54,8 @@
       <g class="char-arms-b">
         <rect class="arm l" x="110" y="142" width="16" height="44" rx="8"></rect>
         <g class="wave-arm">
-          <rect x="179" y="78" width="15" height="46" rx="7.5" transform="rotate(-28 186.5 120)"></rect>
-          <circle cx="188" cy="72" r="10"></circle>
+          <rect x="183" y="66" width="14" height="54" rx="7"></rect>
+          <circle cx="190" cy="62" r="9"></circle>
         </g>
       </g>
       <g class="char-face-b">
