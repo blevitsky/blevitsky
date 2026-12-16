@@ -1160,7 +1160,7 @@ body.ui-mode .h-badge{background:var(--mint)}
   .cs-hero-row-item{transform:none !important}
 }
 .cs-hero-text{
-  max-width:1040px;margin:0 auto;
+  max-width:1320px;margin:0 auto;
   padding:40px 5% 28px;
   background:var(--bg);
 }
@@ -1212,7 +1212,7 @@ body.ui-mode .h-badge{background:var(--mint)}
 /* ── Content container ── */
 .cs-content{
   width:100%;
-  max-width:1040px;
+  max-width:1320px;
   margin:0 auto;
   padding:0 5% 72px;
   box-sizing:border-box;
@@ -4065,7 +4065,7 @@ body.ui-mode .h-badge{background:var(--mint)}
 .cs-ft-outro{margin-top:28px;max-width:640px}
 
 /* ── Full-bleed utility — breaks a block out of .cs-content's
-   1040px measure to the edge of the .cs-layer modal itself, using
+   measure to the edge of the .cs-layer modal itself, using
    container-query width units so it works regardless of how deep
    the max-width ancestor chain is. Falls back to a normal
    (non-breakout) block in browsers without container-query units. ── */
