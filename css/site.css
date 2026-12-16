@@ -4541,31 +4541,34 @@ html.intro-pending .hero .hm-cred{
    here as the "open to work" signal — a little personality instead of
    a sterile status ring. */
 .contact-status-doodle{
-  position:relative;width:190px;display:flex;justify-content:center;
+  position:relative;width:210px;padding-top:108px;
+  display:flex;justify-content:center;
 }
 .contact-status-dog{
   width:148px;filter:drop-shadow(0 14px 22px rgba(12,12,12,.16));
   transform:rotate(-4deg);transition:transform .4s var(--ease);
 }
 .contact-status-doodle:hover .contact-status-dog{transform:rotate(-1deg)}
+/* Sits clear above the dog's head — the tail points down at him,
+   nothing covers his face. */
 .contact-status-bubble{
-  position:absolute;top:-6px;right:4px;
-  max-width:112px;background:#fff;border:2.5px solid var(--ink);
-  border-radius:20px 20px 4px 20px;padding:8px 13px 10px;
-  font-family:'Caveat',cursive;font-weight:700;font-size:19px;line-height:1.1;
+  position:absolute;top:0;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:188px;background:#fff;border:2.5px solid var(--ink);
+  border-radius:20px 20px 20px 4px;padding:10px 15px 12px;
+  font-family:'Caveat',cursive;font-weight:700;font-size:19px;line-height:1.18;
   color:var(--ink);text-align:center;box-shadow:0 10px 20px rgba(12,12,12,.14);
-  transform:rotate(4deg);transition:transform .4s var(--ease);
+  transition:transform .4s var(--ease);
 }
-.contact-status-doodle:hover .contact-status-bubble{transform:rotate(2deg)}
+.contact-status-doodle:hover .contact-status-bubble{transform:translateX(-50%) rotate(-1deg)}
 .contact-status-bubble::before,.contact-status-bubble::after{
   content:'';position:absolute;width:0;height:0;border-style:solid;
 }
 .contact-status-bubble::before{
-  left:18px;bottom:-13px;border-width:15px 9px 0 0;
+  left:24px;bottom:-15px;border-width:17px 10px 0 0;
   border-color:var(--ink) transparent transparent transparent;
 }
 .contact-status-bubble::after{
-  left:20.5px;bottom:-9.5px;border-width:11.5px 7px 0 0;
+  left:26.5px;bottom:-11px;border-width:13px 7.5px 0 0;
   border-color:#fff transparent transparent transparent;
 }
 .contact-side-note{
