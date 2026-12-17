@@ -1102,13 +1102,15 @@ body.ui-mode .h-badge{background:var(--mint)}
 .cs-back-btn:hover svg{opacity:.8;transform:translateX(-2px)}
 
 /* ── Hero ──
-   Matches .cs-content/.cs-hero-text's own box (1320px) so the hero
-   image's edges line up with the title, meta row and every section
-   below it, instead of floating as a narrower, off-center block. ── */
+   .cs-hero-text is 1320px wide but padded 5% on each side, so the
+   title/meta row actually run narrower than that box. The hero image
+   matches THAT inner measure (same 5% inset), so its edges line up
+   with the title above and the text below, rather than the wider
+   1320px shell around them. ── */
 .cs-hero{
   position:relative;
   width:100%;
-  max-width:1320px;margin:0 auto;
+  max-width:1176px;margin:0 auto;
   border-radius:20px;
   overflow:hidden;background:var(--ink);
 }
